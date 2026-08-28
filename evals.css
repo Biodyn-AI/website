@@ -459,6 +459,28 @@
   stroke-dasharray: 2 4;
 }
 
+/* Gap panel. The link carries the accent because the segment is the finding;
+   the two ends are deliberately the same size and shape, differing only in
+   fill, so neither reading looks like the authoritative one. */
+.ev-gap-link {
+  stroke: var(--accent-cyan);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.ev-gap-said {
+  fill: var(--bg-primary);
+  stroke: var(--text-secondary);
+  stroke-width: 2;
+}
+
+.ev-gap-held {
+  fill: var(--accent-cyan);
+  stroke: var(--bg-primary);
+  stroke-width: 2;
+}
+
 .ev-chart-fit {
   stroke: var(--accent-cyan);
   stroke-width: 1.5;

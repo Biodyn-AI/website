@@ -156,6 +156,50 @@
       </div>
     </section>
 
+    <section class="ev-section" id="gap">
+      <div class="container">
+        <h2 class="ev-h2">Models read more than they say</h2>
+        <p class="ev-headline">
+          Every ESM2 model we measured holds information its own output does not
+          express. The distance between the two dots is that shortfall.
+        </p>
+        <div id="evGapPanel"></div>
+        <p class="ev-caption">
+          Both dots are the same linear readout at the same width. The hollow one
+          reads the model the way it is meant to be used; the filled one reads its
+          best internal layer instead. Six repeats per model, intervals across
+          repeats.
+        </p>
+        <details class="ev-more">
+          <summary>How to read this, and what it does not show</summary>
+          <div class="ev-more-body">
+            <p>
+              Reading the same model two ways is only fair if both readings get
+              the same instrument. If the internal reading were allowed a larger
+              readout it would score higher for that reason alone, and the
+              distance would measure our probe rather than the model. So the
+              width is pinned across both, and every result card records what it
+              was pinned to.
+            </p>
+            <p>
+              The shortfall does not grow tidily with size. It is largest at 650
+              million and smaller again at 3 billion, so read this as five models
+              that each hold something back, not as a clean trend. Fitted across
+              the ladder the trend is upward, but that fit rests on six repeats
+              and a single run of the same measurement pointed the other way.
+            </p>
+            <p>
+              <strong>This is one task and one family.</strong> On enzyme
+              function the picture matches. On two transcription-factor tasks
+              there is no detectable trend, and on a genome task the gap moves
+              the other way. Nothing here says the shortfall is a general
+              property of biological models.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <section class="ev-section" id="vintage">
       <div class="container">
         <h2 class="ev-h2">Newer is not automatically better</h2>

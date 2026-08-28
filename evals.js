@@ -146,6 +146,113 @@
   }
 
 
+
+  // --- elicitation gap panel ---------------------------------------------
+  // A dumbbell rather than a line of gap-versus-size, because the quantity
+  // this page is about is a difference between two readings of one model.
+  // Drawn this way the gap is the segment itself: you read the distance, not
+  // a derived number on an axis. The two dots are the same linear readout at
+  // the same width, one on the output layer and one on the best internal
+  // layer, which is the only reason the distance means anything.
+  function renderGapPanel(container, panel) {
+    container.innerHTML = '';
+    const pts = (panel && panel.points) || [];
+    if (pts.length < 2) {
+      setEmpty(container, 'The gap panel needs at least two rungs measured on the same ladder.');
+      return;
+    }
+
+    const sizeLabel = (n) => (n >= 1e9 ? `${+(n / 1e9).toFixed(n % 1e9 ? 1 : 0)}B`
+      : n >= 1e6 ? `${Math.round(n / 1e6)}M` : `${Math.round(n / 1e3)}K`);
+
+    const W = 940, H = 340;
+    const M = { t: 34, r: 210, b: 54, l: 92 };
+    const iw = W - M.l - M.r, ih = H - M.t - M.b;
+
+    const all = pts.flatMap((p) => [p.behavioural, p.probe]);
+    let xMin = Math.min(...all), xMax = Math.max(...all);
+    const pad = Math.max(0.03, (xMax - xMin) * 0.28);
+    xMin = Math.max(0, xMin - pad); xMax = Math.min(1, xMax + pad);
+
+    const X = (v) => M.l + ((v - xMin) / (xMax - xMin)) * iw;
+    const rowH = ih / pts.length;
+    const Y = (i) => M.t + rowH * (i + 0.5);
+
+    const svg = svgEl('svg', {
+      viewBox: `0 0 ${W} ${H}`, class: 'ev-chart',
+      role: 'img', 'aria-labelledby': 'evGapTitle evGapDesc',
+    });
+    const title = svgEl('title', { id: 'evGapTitle' });
+    title.textContent = 'What each model outputs, against what a probe reads from inside it';
+    const desc = svgEl('desc', { id: 'evGapDesc' });
+    desc.textContent = pts.map((p) =>
+      `${sizeLabel(p.params)}: outputs ${p.behavioural.toFixed(3)}, `
+      + `probe reads ${p.probe.toFixed(3)}, gap ${p.gap >= 0 ? '+' : ''}${p.gap.toFixed(3)}`
+    ).join('. ') + '.';
+    svg.append(title, desc);
+
+    for (let i = 0; i <= 4; i++) {
+      const v = xMin + (i / 4) * (xMax - xMin);
+      svg.appendChild(svgEl('line', {
+        x1: X(v), x2: X(v), y1: M.t - 6, y2: M.t + ih, class: 'ev-chart-grid',
+      }));
+      const lab = svgEl('text', {
+        x: X(v), y: M.t + ih + 22, class: 'ev-chart-tick', 'text-anchor': 'middle',
+      });
+      lab.textContent = v.toFixed(2);
+      svg.appendChild(lab);
+    }
+    const axis = svgEl('text', {
+      x: M.l + iw / 2, y: H - 12, class: 'ev-chart-axis', 'text-anchor': 'middle',
+    });
+    axis.textContent = panel.metric === 'macro_f1' ? 'Macro-F1 on fold recognition' : panel.metric;
+    svg.appendChild(axis);
+
+    pts.forEach((p, i) => {
+      const y = Y(i);
+      const rowLab = svgEl('text', {
+        x: M.l - 16, y: y + 4, class: 'ev-chart-label', 'text-anchor': 'end',
+      });
+      rowLab.textContent = sizeLabel(p.params);
+      svg.appendChild(rowLab);
+
+      // the segment IS the gap
+      svg.appendChild(svgEl('line', {
+        x1: X(p.behavioural), x2: X(p.probe), y1: y, y2: y, class: 'ev-gap-link',
+      }));
+      svg.appendChild(svgEl('circle', {
+        cx: X(p.behavioural), cy: y, r: 5.5, class: 'ev-gap-said',
+      }));
+      svg.appendChild(svgEl('circle', {
+        cx: X(p.probe), cy: y, r: 5.5, class: 'ev-gap-held',
+      }));
+
+      const note = svgEl('text', {
+        x: M.l + iw + 16, y: y + 4, class: 'ev-chart-note',
+      });
+      const sign = (v) => `${v >= 0 ? '+' : ''}${v.toFixed(3)}`;
+      note.textContent = `${sign(p.gap)}  [${sign(p.gap_lo)}, ${sign(p.gap_hi)}]`;
+      svg.appendChild(note);
+    });
+
+    // legend, above the plot so it is read before the marks
+    const lg = svgEl('g', {});
+    const item = (x, cls, text) => {
+      lg.appendChild(svgEl('circle', { cx: x, cy: M.t - 20, r: 5.5, class: cls }));
+      const t = svgEl('text', { x: x + 12, y: M.t - 16, class: 'ev-chart-tick' });
+      t.textContent = text;
+      lg.appendChild(t);
+    };
+    item(M.l, 'ev-gap-said', 'what it outputs');
+    item(M.l + 190, 'ev-gap-held', 'what a probe reads from inside');
+    svg.appendChild(lg);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ev-chart-wrap';
+    wrap.appendChild(svg);
+    container.appendChild(wrap);
+  }
+
   // --- trend chart -------------------------------------------------------
   // The headline figure. Rendered from the payload so it cannot drift from the
   // cards, and mirrored into a visually hidden table so the numbers are
@@ -1090,6 +1197,7 @@
   document.addEventListener('DOMContentLoaded', async () => {
     const targets = {
       trend: document.getElementById('evTrend'),
+      gapPanel: document.getElementById('evGapPanel'),
       trendTime: document.getElementById('evTrendTime'),
       results: document.getElementById('evResults'),
       coveragePlain: document.getElementById('evCoveragePlain'),
@@ -1133,6 +1241,11 @@
           yLabel: 'Macro-F1 identifying transcription factors',
         });
       }
+    }
+    if (targets.gapPanel) {
+      const panel = data.elicitation_gap_panel;
+      if (panel) renderGapPanel(targets.gapPanel, panel);
+      else setEmpty(targets.gapPanel, 'No gap panel in the payload yet.');
     }
     if (targets.results) renderResults(targets.results, data);
     if (targets.coveragePlain) renderCoveragePlain(targets.coveragePlain, data);

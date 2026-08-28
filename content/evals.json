@@ -20761,5 +20761,70 @@
       ],
       "disclosure_tier": 0
     }
-  ]
+  ],
+  "elicitation_gap_panel": {
+    "task": "pr3-fold-recognition",
+    "task_label": "fold recognition",
+    "family": "ESM2",
+    "metric": "macro_f1",
+    "seeds": 6,
+    "note": "Mean of six independent repeats per model. Seeds vary the train/test split. Intervals are Student-t across seeds.",
+    "points": [
+      {
+        "model": "esm2-t6-8m-ur50d",
+        "params": 8000000,
+        "behavioural": 0.4468,
+        "probe": 0.4591,
+        "gap": 0.0123,
+        "gap_lo": 0.0018,
+        "gap_hi": 0.0228,
+        "seeds": 6,
+        "clears_zero": true
+      },
+      {
+        "model": "esm2-t12-35m-ur50d",
+        "params": 35000000,
+        "behavioural": 0.498,
+        "probe": 0.5246,
+        "gap": 0.0266,
+        "gap_lo": 0.0154,
+        "gap_hi": 0.0379,
+        "seeds": 6,
+        "clears_zero": true
+      },
+      {
+        "model": "esm2-t30-150m-ur50d",
+        "params": 150000000,
+        "behavioural": 0.4984,
+        "probe": 0.5394,
+        "gap": 0.0411,
+        "gap_lo": 0.026,
+        "gap_hi": 0.0561,
+        "seeds": 6,
+        "clears_zero": true
+      },
+      {
+        "model": "esm2-t33-650m-ur50d",
+        "params": 650000000,
+        "behavioural": 0.4766,
+        "probe": 0.5681,
+        "gap": 0.0915,
+        "gap_lo": 0.0726,
+        "gap_hi": 0.1104,
+        "seeds": 6,
+        "clears_zero": true
+      },
+      {
+        "model": "esm2-t36-3b-ur50d",
+        "params": 3000000000,
+        "behavioural": 0.5111,
+        "probe": 0.5562,
+        "gap": 0.0452,
+        "gap_lo": 0.0257,
+        "gap_hi": 0.0646,
+        "seeds": 6,
+        "clears_zero": true
+      }
+    ]
+  }
 }
