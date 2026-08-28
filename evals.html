@@ -97,7 +97,10 @@
         <p class="ev-caption">
           One family, ESM2, so the only thing changing along the axis is size. The
           task is spotting a transcription factor from its amino-acid sequence
-          alone. The red line is what you get with no model at all.
+          alone. The two dashed lines are what you get with no model at all: the
+          red one from a simple baseline, the grey one from a tuned standard
+          classifier on the raw sequence features. A model has to clear the grey
+          line to be earning its place.
         </p>
 
         <details class="ev-more">
@@ -165,10 +168,10 @@
         </p>
         <div id="evGapPanel"></div>
         <p class="ev-caption">
-          Both dots are the same linear readout at the same width. The hollow one
-          reads the model the way it is meant to be used; the filled one reads its
-          best internal layer instead. Six repeats per model, intervals across
-          repeats.
+          Rows are the five ESM2 sizes; the horizontal axis is the score. Both dots
+          are the same linear readout at the same width. The hollow one reads the
+          model the way it is meant to be used; the filled one reads its best
+          internal layer instead. Six repeats per model, intervals across repeats.
         </p>
         <details class="ev-more">
           <summary>How to read this, and what it does not show</summary>
@@ -210,8 +213,9 @@
         </p>
         <div id="evTrendTime"></div>
         <p class="ev-caption">
-          Five research groups' models, all measured the same way, with size held between
-          300 and 700 million parameters so the axis is vintage rather than scale.
+          Five research groups' models, all measured the same way, with size held
+          between 300 and 700 million parameters so the axis is vintage rather than
+          scale. The dashed lines are the same two no-model references as above.
         </p>
 
         <details class="ev-more">

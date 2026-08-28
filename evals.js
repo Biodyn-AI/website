@@ -166,7 +166,7 @@
       : n >= 1e6 ? `${Math.round(n / 1e6)}M` : `${Math.round(n / 1e3)}K`);
 
     const W = 940, H = 340;
-    const M = { t: 34, r: 210, b: 54, l: 92 };
+    const M = { t: 34, r: 210, b: 62, l: 104 };
     const iw = W - M.l - M.r, ih = H - M.t - M.b;
 
     const all = pts.flatMap((p) => [p.behavioural, p.probe]);
@@ -207,6 +207,13 @@
     });
     axis.textContent = panel.metric === 'macro_f1' ? 'Macro-F1 on fold recognition' : panel.metric;
     svg.appendChild(axis);
+
+    const yTitle = svgEl('text', {
+      x: 0, y: 0, class: 'ev-chart-axis', 'text-anchor': 'middle',
+      transform: `translate(18 ${M.t + ih / 2}) rotate(-90)`,
+    });
+    yTitle.textContent = 'Model size';
+    svg.appendChild(yTitle);
 
     pts.forEach((p, i) => {
       const y = Y(i);
@@ -361,7 +368,7 @@
     // that. More height is the one change that gives every label more room
     // without moving a single point or hiding a name.
     const W = 940, H = 560;
-    const M = { t: 28, r: 168, b: 62, l: 62 };
+    const M = { t: 28, r: 238, b: 74, l: 76 };
     const iw = W - M.l - M.r, ih = H - M.t - M.b;
 
     const xOf = (p) => (byDate ? yearOf(p.release_date) : Math.log10(p.params));
@@ -434,9 +441,28 @@
     };
     if (refVals.length) {
       const best = Math.max(...refVals);
-      hline(best, `no-model baseline ${best.toFixed(3)}`, 'ev-chart-ref');
+      hline(best, `no model, simple baseline ${best.toFixed(3)}`, 'ev-chart-ref');
     }
-    hline(trend.ceiling, `ceiling ${Number(trend.ceiling).toFixed(3)}`, 'ev-chart-ceiling');
+    hline(trend.ceiling,
+      `no model, tuned readout ${Number(trend.ceiling).toFixed(3)}`, 'ev-chart-ceiling');
+
+    // Axis titles. `yLabel` has been passed by both callers since this chart
+    // was written and was never drawn, so the page shipped charts whose axes a
+    // reader had to infer from the caption.
+    const xTitle = svgEl('text', {
+      x: M.l + iw / 2, y: H - 14, class: 'ev-chart-axis', 'text-anchor': 'middle',
+    });
+    xTitle.textContent = byDate
+      ? 'Release date'
+      : 'Model size, parameters (log scale)';
+    svg.appendChild(xTitle);
+
+    const yTitle = svgEl('text', {
+      x: 0, y: 0, class: 'ev-chart-axis', 'text-anchor': 'middle',
+      transform: `translate(16 ${M.t + ih / 2}) rotate(-90)`,
+    });
+    yTitle.textContent = opts.yLabel || 'Score';
+    svg.appendChild(yTitle);
 
     // least-squares fit in log-parameter space
     if (pts.length >= 3) {
