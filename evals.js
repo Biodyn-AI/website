@@ -441,10 +441,10 @@
     };
     if (refVals.length) {
       const best = Math.max(...refVals);
-      hline(best, `no model, simple baseline ${best.toFixed(3)}`, 'ev-chart-ref');
+      hline(best, `counting amino acids ${best.toFixed(3)}`, 'ev-chart-ref');
     }
     hline(trend.ceiling,
-      `no model, tuned readout ${Number(trend.ceiling).toFixed(3)}`, 'ev-chart-ceiling');
+      `best method without a model ${Number(trend.ceiling).toFixed(3)}`, 'ev-chart-ceiling');
 
     // Axis titles. `yLabel` has been passed by both callers since this chart
     // was written and was never drawn, so the page shipped charts whose axes a

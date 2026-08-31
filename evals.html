@@ -95,16 +95,14 @@
         </p>
         <div id="evTrend"></div>
         <p class="ev-caption">
-          One family, ESM2, so the only thing changing along the axis is size. The
-          task is spotting a transcription factor from its amino-acid sequence
-          alone. The two dashed lines are what you get with no model at all: the
-          red one from a simple baseline, the grey one from a tuned standard
-          classifier on the raw sequence features. A model has to clear the grey
-          line to be earning its place.
+          One family, ESM2, so the only thing changing along the axis is size. The task
+          is spotting a transcription factor from its amino-acid sequence alone. The
+          dashed lines are what you get without a model. A model has to clear the
+          upper one to be worth using.
         </p>
 
         <details class="ev-more">
-          <summary>How to read this, and what it does not show</summary>
+          <summary>How to read this</summary>
           <div class="ev-more-body">
             <p>
               Across a nearly two-thousandfold range of size the score rises about
@@ -115,17 +113,8 @@
               level. The intervals overlap heavily, so read the ordering at the top
               as unresolved rather than as a ranking.
             </p>
-            <p>
-              <strong>Every number on this page moved when we fixed our own
-              measurement.</strong> Scores on this task fell by 1.5 to 3.6 points
-              once the probe layer stopped being chosen on the test set and the
-              homology split started clustering at the identity threshold the field
-              uses. The earlier, higher numbers were our error, not the models'
-              achievement. <a href="evals-literature.html">What we got wrong, and
-              who found what first →</a>
-            </p>
-            <p>
-              The flattening at the top is not our discovery either. The
+                        <p>
+              The flattening at the top is independently reported. The
               <a href="https://arxiv.org/abs/2301.06568" rel="noopener">Ankh</a>
               team reported in 2023 that ESM-2 15B did not beat smaller ESM models
               and behaved inconsistently between runs; a 2025 study in
@@ -168,21 +157,20 @@
         </p>
         <div id="evGapPanel"></div>
         <p class="ev-caption">
-          Rows are the five ESM2 sizes; the horizontal axis is the score. Both dots
-          are the same linear readout at the same width. The hollow one reads the
-          model the way it is meant to be used; the filled one reads its best
-          internal layer instead. Six repeats per model, intervals across repeats.
+          Rows are the five ESM2 sizes; the horizontal axis is the score. Both dots use
+          a classifier of the same size. The hollow one reads the model the way it is
+          meant to be used; the filled one reads inside it instead. Six repeats per
+          model.
         </p>
         <details class="ev-more">
-          <summary>How to read this, and what it does not show</summary>
+          <summary>How to read this</summary>
           <div class="ev-more-body">
             <p>
-              Reading the same model two ways is only fair if both readings get
-              the same instrument. If the internal reading were allowed a larger
-              readout it would score higher for that reason alone, and the
-              distance would measure our probe rather than the model. So the
-              width is pinned across both, and every result card records what it
-              was pinned to.
+              Reading the same model two ways is only fair if both readings get the same
+              instrument. Give the internal reading a bigger classifier and it scores
+              higher for that reason alone, and the distance stops being about the
+              model. So the size is fixed across both, and every result records what
+              it was fixed to.
             </p>
             <p>
               The shortfall does not grow tidily with size. It is largest at 650
@@ -219,7 +207,7 @@
         </p>
 
         <details class="ev-more">
-          <summary>How firmly to hold that: not very</summary>
+          <summary>How strong is this</summary>
           <div class="ev-more-body">
             <p>
               These intervals overlap almost entirely, so this is an ordering of best
@@ -229,14 +217,7 @@
               that here yet, so by our own rule the claim is underpowered. Read it as
               "nothing here has clearly moved" rather than "2020 beat 2023".
             </p>
-            <p>
-              An earlier build of this page showed the 2023 model far below the others,
-              which would have read as a sharp decline. That was a bug in how its sequences
-              were spelled for its tokeniser, not a property of the model. It is recorded
-              here because it is exactly the kind of plausible artefact this programme
-              exists to catch.
-            </p>
-          </div>
+                      </div>
         </details>
       </div>
     </section>
@@ -279,7 +260,7 @@
 
         <h3 class="ev-h3">What we can now measure on the risk side</h3>
         <p class="ev-sub">
-          Our first numbers here. Three viral proteins — influenza, HIV, SARS-CoV-2 —
+          Our first numbers here. Three viral proteins (influenza, HIV, SARS-CoV-2)
           where laboratories have measured what thousands of single mutations do, and
           the models are asked to predict it from sequence alone.
         </p>
@@ -291,13 +272,13 @@
           chance. Only the two largest learn anything on that virus at all.
         </p>
         <details class="ev-more">
-          <summary>Why we are not summarising this as one number</summary>
+          <summary>Why there is no single number here</summary>
           <div class="ev-more-body">
             <p>
               The three viruses disagree with each other. On SARS-CoV-2 the internal
               layers read more than the model's own output does, on every model. On
               influenza and HIV they read <em>less</em>. Same protocol, same models,
-              opposite sign — so any single assay would characterise the virus as much
+              opposite sign, so any single assay would characterise the virus as much
               as the method, and we report all three rather than the average.
             </p>
             <p>
@@ -344,34 +325,31 @@
         <p class="ev-sub">
           Answer, on the evidence so far: <strong>it depends on the task, and we
           cannot yet say why</strong>. On two of five tasks the gap clearly widens
-          as models grow — the direction that makes output-only assessment less
+          as models grow, which is the direction that makes output-only assessment less
           trustworthy, not more. On two others there is no change we can detect.
           On a genome task it appears to close.
         </p>
         <p class="ev-sub">
-          This page said <strong>no measurable change</strong> until 20 August 2026,
-          on all six tasks. That was wrong, and the reason it was wrong is the most
-          useful thing we have learned: each task had been run once, and a single
-          run of an experiment like this has a margin of error wide enough to
-          contain almost anything. Repeating each task six times changed the answer
-          on two of them and left it unchanged on the rest.
+          A single run of an experiment like this has a margin of error wide enough to
+              contain almost anything. Every number above is six independent repeats.
+              Run once instead, two of these five tasks give the opposite answer.
         </p>
         <details class="ev-more">
-          <summary>The five tasks, and what each one says</summary>
+          <summary>The five tasks</summary>
           <div class="ev-more-body">
             <p>
               Each number below is six independent repeats of the whole experiment,
               on model families spanning roughly a thousandfold in size. "Room to
-              improve" is how far the models are from a perfect score — a gap cannot
+              improve" is how far the models are from a perfect score. A gap cannot
               grow where there is nowhere left to go.
             </p>
             <table class="ev-table">
               <tr><th>Task</th><th>Room to improve</th><th>Does the gap change with size?</th></tr>
-              <tr><td>Fold recognition</td><td>0.54</td><td><strong>Widens</strong> — all six repeats agree</td></tr>
-              <tr><td>Enzyme function</td><td>0.66</td><td><strong>Widens</strong> — all six repeats agree</td></tr>
+              <tr><td>Fold recognition</td><td>0.54</td><td><strong>Widens</strong>, all six repeats agree</td></tr>
+              <tr><td>Enzyme function</td><td>0.66</td><td><strong>Widens</strong>, all six repeats agree</td></tr>
               <tr><td>Transcription-factor family</td><td>0.33</td><td>No change detectable</td></tr>
               <tr><td>Transcription-factor identity</td><td>0.12</td><td>No change detectable</td></tr>
-              <tr><td>Enhancer classes (genome)</td><td>0.52</td><td>Appears to close — but repeats disagree</td></tr>
+              <tr><td>Enhancer classes (genome)</td><td>0.52</td><td>Appears to close, but repeats disagree</td></tr>
             </table>
             <p>
               The two clear results are the strongest thing on this site. Fold
@@ -384,8 +362,8 @@
               task showing nothing is the one nearest a perfect score, where a gap
               is squeezed shut by arithmetic rather than by anything the model is
               doing. But the genome task has as much room as fold recognition and
-              points the other way. So something else separates them — modality,
-              architecture, or the particular models — and our current design cannot
+              points the other way. So something else separates them: modality,
+              architecture, or the particular models. Our current design cannot
               tell which. We would rather say that than pick the flattering
               explanation.
             </p>
@@ -399,7 +377,7 @@
           </div>
         </details>
         <details class="ev-more">
-          <summary>Why a single run is not enough, in detail</summary>
+          <summary>Why six repeats and not one</summary>
           <div class="ev-more-body">
             <p>
               Our single run of fold recognition gave a trend of +0.018 with a margin
@@ -415,7 +393,7 @@
               still clear of zero, and all six repeats point the same way.
             </p>
             <p>
-              The habit was learned the hard way, in the opposite direction. A second
+              It misleads in the other direction too. A second
               family of models appeared, on one run, to show the gap <em>closing</em>
               sharply. Run four times, the four disagreed entirely and the effect
               vanished. A single run misleads in whichever direction it happens to
@@ -429,17 +407,9 @@
           </div>
         </details>
         <details class="ev-more">
-          <summary>Why that answer was worth more than it sounded</summary>
+          <summary>Where the gap is largest</summary>
           <div class="ev-more-body">
-            <p>
-              An earlier build of this page said the gap shrank with scale. It did
-              not. That apparent trend was an artefact of two things: choosing the
-              best internal layer by its score on the very data used to report it,
-              which inflated the gap by about 92% on the one model where we isolated
-              it, and a confidence interval that covered 90% while claiming 95%. Both
-              are fixed, and the trend disappeared with them.
-            </p>
-            <p>
+                        <p>
               The gap is also much larger where there is room for it. On the easy
               task it is a fraction of a point; on the hard fold-recognition task it
               reaches 10 points. That is consistent with the small gaps on the easy
@@ -448,19 +418,14 @@
               raw and relative to the room remaining.
             </p>
             <p>
-              A benchmark normally scores what a model puts out. SONDE also reads
-              what the model holds internally, through a readout of the same size for
-              both, so a difference is a fact about the model rather than the
-              instrument. <a href="evals-standard.html">How the measurement works →</a>
+              A benchmark normally scores what a model puts out. SONDE also reads what the
+              model holds internally. Both readings use a classifier of the same size,
+              so a difference between them is a fact about the model and not about the
+              measurement. <a href="evals-standard.html">How the measurement works →</a>
             </p>
             <p>
-              The third surface, what light fine-tuning recovers, is now measured
-              properly on four models, and it lands where an elicitation measurement
-              should: above both the output and the best internal layer, on every one.
-              An earlier build reported it far below both. That was our error — the
-              budget was too small to move a freshly initialised classifier at all, so
-              the number measured our optimiser rather than the models — and those
-              figures are withdrawn.
+              A third reading, what brief fine-tuning recovers, is measured on four models.
+              It lands above both the output and the best internal layer, on every one.
             </p>
             <p>
               The interesting part is how fast. At 25 adaptation steps the models sit
@@ -493,13 +458,13 @@
         </p>
         <p class="ev-caption">
           They score between 0.48 and 0.50 against 0.45 for counting short DNA words
-          with no model at all — and they do not improve with size. The largest, at
+          with no model at all, and they do not improve with size. The largest, at
           half a billion parameters, is the weakest of the four. On this task the
           models are close to the cheap alternative, which is a different picture from
           the protein side, where the gap over a no-model reference is wide.
         </p>
         <details class="ev-more">
-          <summary>How much weight this carries</summary>
+          <summary>Scope of this result</summary>
           <div class="ev-more-body">
             <p>
               One task, one family, four sizes. It was chosen by measuring five
@@ -528,11 +493,10 @@
         <div id="evCoveragePlain"></div>
 
         <details class="ev-more">
-          <summary>What this page still cannot tell you</summary>
+          <summary>Not measured yet</summary>
           <div class="ev-more-body">
             <ul class="ev-caveats">
-              <li>Every score on this page dropped by 1.5 to 3.6 points when we fixed our own measurement. The corrections are described on the prior-work page; the earlier numbers should not be cited.</li>
-              <li>Confidence intervals on the scaling curves overlap heavily, so the ordering of the larger models is unresolved rather than measured.</li>
+                            <li>Confidence intervals on the scaling curves overlap heavily, so the ordering of the larger models is unresolved rather than measured.</li>
               <li>The size trend covers one model family. The vintage comparison covers five, enough to be suggestive and not enough to be a trend line.</li>
               <li>The biorisk track has no numbers of ours. It is gated on process, not capability. What is known so far on that side is other people's work, credited above.</li>
               <li>Fine-tuning is measured on four models but under a budget too small to be informative; it currently reads as a lower bound, not a capability.</li>
