@@ -232,6 +232,24 @@
   "articles": [
     {
       "type": "Journal Article",
+      "title": "Mechanistic interpretability of a plant genomic foundation model: Data probes, causal interventions, and motif-grounded features",
+      "summary": "Combines tests of information encoded in model representations, causal interventions, and analysis of recurring DNA sequence patterns to examine what a plant genomic foundation model learns and how that information contributes to its computations.",
+      "metaPrimary": "Computational Biology and Chemistry",
+      "metaTag": "Plant Genomic Interpretability",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1476927126005657",
+      "linkText": "Read on ScienceDirect"
+    },
+    {
+      "type": "Journal Article",
+      "title": "Disagreement-informed arbitration for gene regulatory network inference: A score-level meta-classifier and a diagnostic typology of inter-method conflict",
+      "summary": "Learns how to combine ten gene regulatory network inference methods for each candidate connection, improving on simple averaging in single-cell perturbation tests. Shows that reusing target genes across training and evaluation can inflate apparent performance, and diagnoses where disagreements between methods are most informative.",
+      "metaPrimary": "BioSystems",
+      "metaTag": "GRN Method Arbitration",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0303264726002479",
+      "linkText": "Read on ScienceDirect"
+    },
+    {
+      "type": "Journal Article",
       "title": "Ortholog transfer stress test: regulatory edge conservation across species, tissues, and evolutionary distance",
       "summary": "Measures how far gene regulatory edges inferred in one species carry over to another, comparing transcription factor co-expression between human and mouse tissue. Edges transfer strongly within matched organs, but the rate depends sharply on the kind of factor: identity-defining factors carry over reliably, signal-responsive ones do not.",
       "metaPrimary": "PLOS One",
