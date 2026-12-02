@@ -232,6 +232,15 @@
   "articles": [
     {
       "type": "Journal Article",
+      "title": "Cross-tissue transfer of probes and thresholds for gene regulatory network evaluation with scGPT and geneformer",
+      "summary": "Tests whether evaluation probes and thresholds for scGPT and Geneformer transfer between kidney, lung, and immune cells. At 1,000 cells, expression-based measures outperform the model-derived alternatives; transfer losses depend on the candidate gene set, highlighting the need for target-context calibration and checks of attribution quality.",
+      "metaPrimary": "PLOS One",
+      "metaTag": "Cross-Tissue Evaluation",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0352924",
+      "linkText": "Read in PLOS One"
+    },
+    {
+      "type": "Journal Article",
       "title": "Mechanistic interpretability of a plant genomic foundation model: Data probes, causal interventions, and motif-grounded features",
       "summary": "Combines tests of information encoded in model representations, causal interventions, and analysis of recurring DNA sequence patterns to examine what a plant genomic foundation model learns and how that information contributes to its computations.",
       "metaPrimary": "Computational Biology and Chemistry",
