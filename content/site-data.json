@@ -232,6 +232,24 @@
   "articles": [
     {
       "type": "Journal Article",
+      "title": "External biological validation of foundation-model gene regulatory networks: perturbation bridging, ChIP-Seq binding support, and essential-gene agreement",
+      "summary": "Checks gene regulatory networks inferred from single-cell foundation models against three kinds of experimental evidence: gene perturbations, protein-DNA binding, and gene essentiality. Support is limited, varies by tissue and evaluation method, and differs across evidence sources. The study proposes a standard way to report these checks.",
+      "metaPrimary": "BMC Bioinformatics",
+      "metaTag": "External GRN Validation",
+      "url": "https://link.springer.com/article/10.1186/s12859-026-06764-x",
+      "linkText": "Read in BMC Bioinformatics"
+    },
+    {
+      "type": "Journal Article",
+      "title": "Evaluation protocol choices dominate reported performance in gene regulatory network benchmarks for single-cell foundation models",
+      "summary": "Shows how the gene pairs being scored, the reference network, and the scoring rules can change both reported performance and method rankings. The study recommends documenting those choices and reporting the expected score of a random ranking so readers can interpret benchmark results.",
+      "metaPrimary": "Scientific Reports",
+      "metaTag": "GRN Benchmarking",
+      "url": "https://www.nature.com/articles/s41598-026-81854-7",
+      "linkText": "Read in Scientific Reports"
+    },
+    {
+      "type": "Journal Article",
       "title": "Cross-tissue transfer of probes and thresholds for gene regulatory network evaluation with scGPT and geneformer",
       "summary": "Tests whether evaluation probes and thresholds for scGPT and Geneformer transfer between kidney, lung, and immune cells. At 1,000 cells, expression-based measures outperform the model-derived alternatives; transfer losses depend on the candidate gene set, highlighting the need for target-context calibration and checks of attribution quality.",
       "metaPrimary": "PLOS One",
@@ -375,13 +393,13 @@
       "linkText": "Read on ScienceDirect"
     },
     {
-      "type": "arXiv Preprint",
-      "title": "Sparse autoencoders reveal organized biological knowledge but minimal regulatory logic in single-cell foundation models: a comparative atlas of Geneformer and scGPT",
-      "summary": "Comprehensive SAE atlases across Geneformer and scGPT show rich biological organization and modular structure, while CRISPRi validation indicates limited causal regulatory logic encoding.",
-      "metaPrimary": "arXiv:2603.02952",
-      "metaTag": "q-bio.GN cs.LG q-bio.CB",
-      "url": "https://arxiv.org/abs/2603.02952",
-      "linkText": "Read on arXiv"
+      "type": "Journal Article",
+      "title": "Sparse autoencoders reveal organized biological knowledge but minimal regulatory logic in single-cell foundation models",
+      "summary": "Maps features learned by Geneformer and scGPT and finds that many correspond to known biological processes. Perturbation experiments provide limited evidence that these features capture which genes a particular transcription factor regulates. The study shows why the set of genes measured by an experiment matters for interpreting that evidence.",
+      "metaPrimary": "Scientific Reports",
+      "metaTag": "Mechanistic Interpretability",
+      "url": "https://www.nature.com/articles/s41598-026-82660-x",
+      "linkText": "Read in Scientific Reports"
     },
     {
       "type": "Journal Article",
