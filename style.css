@@ -1812,7 +1812,7 @@ img.team-avatar {
 /* --- Team grid --- */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(288px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   max-width: 940px;
   margin: 0 auto;
@@ -1820,6 +1820,10 @@ img.team-avatar {
      does not, and a short card beside a tall one is the same ragged edge the
      collaboration cards had. */
   align-items: stretch;
+}
+
+@media (min-width: 652px) {
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* The single-card layout centred itself and capped its own width. In a grid
