@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiodynAI: we open up virtual cells</title>
+  <meta name="description" content="BiodynAI opens up biological foundation models. Mechanistic interpretability for virtual cells: audits now, discovery next.">
+  <link rel="canonical" href="https://biodynai.com/overview.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BiodynAI">
+  <meta property="og:url" content="https://biodynai.com/overview.html">
+  <meta property="og:title" content="BiodynAI: we open up virtual cells">
+  <meta property="og:description" content="Mechanistic interpretability for biological foundation models. What we found inside them, what we offer, and where the company is going.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@300..800&display=swap" rel="stylesheet">
+  <style>
+    /* BiodynAI "Open cell" brand, matching the pre-seed deck. */
+    /* Type: Funnel Display headlines, Funnel Sans text (the deck's fonts) */
+    :root{--fd:'Funnel Display',Arial,sans-serif;--fb:'Funnel Sans',Arial,sans-serif;--fl:'Funnel Sans',Arial,sans-serif;--night:#1C1640;--mist:#F4F2FA;--mist2:#ECE8F8;--violet:#5A3FF0;--lilac:#B9AEF7;--peach:#FFD3C2;--coral:#FF7A59;--coraldeep:#C2412A;--mute-l:#5C5878;--mute-d:#DCD6FA;--rule-l:#D6D0EC;--rule-d:rgba(255,255,255,.28);--white:#FBFAFF;--wrap:1240px;}
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{margin:0;font-family:var(--fb);color:var(--night);background:var(--mist);font-size:20px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+    a{color:var(--violet);text-underline-offset:3px;}
+    h1,h2,h3{font-family:var(--fd);margin:0;font-weight:300;}
+    h1{font-size:clamp(52px,8vw,112px);line-height:1.0;letter-spacing:-.03em;}
+    h2{font-size:clamp(40px,5.2vw,72px);line-height:1.04;letter-spacing:-.02em;}
+    h3{font-size:clamp(22px,2.2vw,30px);font-weight:500;line-height:1.15;letter-spacing:-.01em;}
+    p{margin:0;}
+    .v{color:var(--violet);} .c{color:var(--coraldeep);}
+    .label{font-family:var(--fl);font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#4A4668;line-height:1.5;}
+    .body{color:#3E3A5C;font-size:clamp(19px,1.45vw,22px);line-height:1.65;max-width:62ch;}
+    .lede{font-size:clamp(21px,1.8vw,27px);line-height:1.5;color:var(--night);max-width:40ch;}
+    .num{font-family:var(--fd);font-weight:300;line-height:.95;letter-spacing:-.04em;}
+    .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px;}
+    section{position:relative;overflow:hidden;padding:clamp(96px,12vw,168px) 0;}
+    section.alt{background:var(--mist2);}
+    section.sky{background:linear-gradient(120deg,#22186E 0%,#5B49DA 55%,#FFBFA8 100%);color:var(--white);}
+    section.dawn{background:linear-gradient(160deg,#DED7FF 0%,#FFD3C2 100%);}
+    section.sky .label{color:#EDEAFF;} section.sky .body{color:#F1EEFF;} section.sky .v{color:var(--peach);} section.sky a{color:var(--white);}
+    section.dawn .label{color:var(--night);} section.dawn .body{color:#3A3460;}
+    .grain{position:absolute;inset:0;pointer-events:none;opacity:.09;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");}
+    section.sky .grain{mix-blend-mode:overlay;opacity:.22;}
+    .blob{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;}
+    .eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:clamp(28px,4vw,56px);}
+    .eyebrow svg{width:28px;height:28px;flex:none;}
+    .split{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px);align-items:center;}
+    .split.rev{grid-template-columns:7fr 5fr;}
+    .split.top{align-items:start;}
+    .stack>*+*{margin-top:28px;}
+    figure{margin:0;} figure svg{width:100%;height:auto;display:block;}
+    .src{margin-top:32px;font-size:16px;color:#4A4668;}
+    .src a{color:inherit;}
+
+    /* header */
+    html{scroll-padding-top:80px;}
+    .skip{position:absolute;left:-999px;top:8px;z-index:20;background:var(--white);color:var(--violet);padding:10px 16px;border-radius:8px;}
+    .skip:focus{left:16px;}
+    header.site{position:fixed;top:0;left:0;right:0;z-index:10;padding:22px 0;transition:background .3s ease,padding .3s ease,box-shadow .3s ease;}
+    header.site .wrap{display:flex;justify-content:space-between;align-items:center;}
+    header.site.solid{background:rgba(244,242,250,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 0;box-shadow:0 1px 0 var(--rule-l);}
+    .mark{display:flex;align-items:center;gap:12px;color:var(--night);text-decoration:none;font-family:var(--fd);font-size:26px;letter-spacing:-.01em;}
+    .mark svg{width:38px;height:38px;}
+    .mark path,.mark circle{transition:stroke .3s,fill .3s;}
+    header.site.solid .mark{color:var(--night);}
+    header.site.solid .mark path:not([fill="#FFD3C2"]){stroke:var(--violet);}
+    header.site.solid .mark circle:not([fill="#FFD3C2"]){fill:var(--violet);}
+    .nav-links{display:flex;gap:26px;align-items:center;}
+    .nav-links a{color:var(--night);text-decoration:none;font-size:15px;opacity:.8;position:relative;}
+    .nav-links a:hover,.nav-links a.on{opacity:1;}
+    .nav-links a.on::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:currentColor;}
+    header.site.solid .nav-links a{color:var(--night);}
+    .nav-links a.cta::after{display:none;}
+    header.site .nav-links a.cta,header.site.solid .nav-links a.cta{color:var(--white);opacity:1;}
+    .foot-base{border-top:0 !important;position:relative;}
+    .foot-base::before{content:"";position:absolute;left:32px;right:32px;top:0;height:1px;background:var(--rule-d);}
+    .nav-links a.cta{opacity:1;padding:9px 18px;border-radius:12px;background:var(--night);color:var(--white);}
+
+    .burger{display:none;background:none;border:0;width:44px;height:44px;padding:10px;cursor:pointer;}
+    .burger span{display:block;height:2px;margin:5px 0;background:var(--night);border-radius:2px;transition:transform .25s,opacity .25s;}
+    header.site.solid .burger span,header.site.open .burger span{background:var(--night);}
+    header.site.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    header.site.open .burger span:nth-child(2){opacity:0;}
+    header.site.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    :focus-visible{outline:2px solid var(--coral);outline-offset:3px;}
+    /* motion: things drift into focus like cells under a microscope */
+    .m .r{opacity:0;transform:translateY(32px);filter:blur(8px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1s ease;transition-delay:calc(var(--d,0)*110ms);}
+    .m .seen .r{opacity:1;transform:none;filter:none;}
+    .m .r.fromr{transform:translateX(48px);} .m .r.froml{transform:translateX(-48px);}
+    .m .seen .r.fromr,.m .seen .r.froml{transform:none;}
+    .m figure.r svg{transition:transform 1.4s cubic-bezier(.2,.7,.2,1);transform:scale(.94);transition-delay:calc(var(--d,0)*110ms + 120ms);}
+    .m .seen figure.r svg{transform:none;}
+    .m .bar div{transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);}
+    .m .seen .bar div{transform:none;} .m .seen .bar div:nth-child(2){transition-delay:.25s;} .m .seen .bar div:nth-child(3){transition-delay:.45s;}
+    .m .tfpulse{visibility:hidden;} .m .seen .tfpulse{visibility:visible;transition:visibility 0s 2.2s;}
+    .m .tfdot{transition:fill .5s ease,transform .5s ease;transform-box:fill-box;transform-origin:center;}
+    .m .eyebrow svg{transition:transform 1.2s cubic-bezier(.2,.7,.2,1);transform:rotate(-90deg) scale(.6);}
+    .m .seen .eyebrow svg{transform:none;}
+    .hero-cell{will-change:transform;}
+    .ledger-row{transition:background .25s ease;}
+    .btn{transition:transform .2s ease,background .2s ease,box-shadow .2s ease;}
+    .btn:hover{box-shadow:0 10px 24px rgba(28,22,64,.18);}
+    .routes a.ledger-row{text-decoration:none;color:inherit;align-items:center;transition:padding .2s ease;}
+    .routes a.ledger-row:hover{padding-left:10px;}
+    .routes a.ledger-row:hover h3{color:var(--violet);}
+    .routes .go{color:var(--violet);font-size:22px;}
+    .site-foot{background:var(--night);color:var(--mute-d);padding:72px 0 32px;font-size:15px;}
+    .site-foot .wrap{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap;}
+    .foot-cols{display:flex;gap:72px;flex-wrap:wrap;}
+    .foot-cols .label{color:var(--lilac);margin-bottom:14px;}
+    .foot-cols a{display:block;color:var(--white);text-decoration:none;margin:8px 0;opacity:.85;}
+    .foot-cols a:hover{opacity:1;text-decoration:underline;}
+    .foot-base{margin-top:56px;padding-top:24px;border-top:1px solid var(--rule-d);font-size:14px;}
+    .foot-base a{color:var(--mute-d);text-decoration:none;}
+    .totop{position:fixed;right:24px;bottom:24px;z-index:9;width:48px;height:48px;border-radius:50%;background:var(--violet);color:var(--white);display:grid;place-items:center;text-decoration:none;font-size:20px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 8px 24px rgba(28,22,64,.25);}
+    .totop.show{opacity:1;transform:none;pointer-events:auto;}
+    .btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s ease,background .2s ease;}
+    .btn:hover{transform:translateY(-1px);}
+    .btn.solid{background:var(--white);color:var(--violet);}
+    .btn.ghost{border:1.5px solid rgba(255,255,255,.6);color:var(--white);}
+    .btn.violet{background:var(--violet);color:var(--white);}
+
+    /* hero: light, centred, the cell on a sky plate */
+    .hero{padding:clamp(130px,16vh,180px) 0 clamp(64px,8vw,110px);background:var(--mist);}
+    .hero-in{text-align:center;}
+    .hero h1{font-size:clamp(56px,9vw,128px);letter-spacing:-.035em;color:var(--night);}
+    .hero .lede{margin:32px auto 0;max-width:46ch;color:#3E3A5C;}
+    .plate{position:relative;overflow:hidden;margin-top:clamp(48px,6vw,80px);border-radius:clamp(24px,3vw,44px);background:linear-gradient(120deg,#22186E 0%,#5B49DA 55%,#FFBFA8 100%);min-height:clamp(420px,58vh,620px);display:flex;flex-direction:column;justify-content:flex-end;}
+    .plate .grain{mix-blend-mode:overlay;opacity:.22;}
+    .bigcell{position:absolute;left:50%;top:50%;width:min(64%,560px);height:auto;transform:translate(-50%,-56%);overflow:visible;}
+    .breathe{transform-origin:32px 32px;animation:breathe 9s ease-in-out infinite;}
+    @keyframes breathe{50%{transform:scale(1.025) rotate(-1deg);}}
+    .bigcell .f{animation:twinkle 4s ease-in-out infinite;animation-delay:calc(var(--k)*-.45s);}
+    @keyframes twinkle{50%{opacity:.2;}}
+    .escape{animation:escape 7s cubic-bezier(.45,0,.2,1) infinite;}
+    @keyframes escape{0%{transform:translate(-3px,9px);opacity:0;}15%{opacity:1;}55%{transform:translate(0,0);}100%{transform:translate(9px,-14px);opacity:0;}}
+    .entry{position:relative;list-style:none;margin:0;padding:0 clamp(20px,3vw,40px) clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;}
+    .entry li{border-top:1px solid rgba(255,255,255,.35);}
+    .entry li+li{margin-left:24px;}
+    .entry a{display:flex;flex-direction:column;gap:4px;padding-top:16px;color:var(--white);text-decoration:none;font-size:clamp(17px,1.4vw,20px);}
+    .entry a .label{color:#EDEAFF;font-size:13px;}
+    .entry a span:last-child::after{content:" →";opacity:0;transition:opacity .2s, margin .2s;}
+    .entry a:hover span:last-child::after{opacity:1;}
+    /* insight */
+    .big{font-size:clamp(96px,15vw,210px);color:var(--violet);}
+    .tf{display:flex;gap:24px;align-items:baseline;margin-top:28px;}
+    .tf .num{font-size:clamp(40px,4vw,58px);color:var(--coraldeep);white-space:nowrap;}
+
+    /* atlas */
+    .atlas-fig{position:relative;}
+    .atlas-counts{position:absolute;right:0;top:6%;text-align:left;}
+    .atlas-counts .num{font-size:clamp(36px,4.2vw,60px);}
+    .atlas-counts div+div{margin-top:18px;}
+    .ledger{margin-top:40px;border-bottom:1.5px solid var(--rule-l);}
+    .ledger-row{display:flex;gap:24px;padding:18px 0;border-top:1.5px solid var(--rule-l);align-items:baseline;}
+    .ledger-row .k{flex:0 0 42%;}
+    .ledger-row .k h3{font-size:clamp(19px,1.7vw,23px);}
+    .ledger-row .vv{flex:1;color:#3E3A5C;font-size:19px;line-height:1.55;}
+    .ledger-row a{text-decoration:none;}
+    .ledger-row a:hover{text-decoration:underline;}
+    .papers{margin-top:32px;columns:2;column-gap:48px;}
+    .papers li{break-inside:avoid;margin-bottom:20px;font-size:18px;line-height:1.45;color:#4A4668;}
+    .papers li a{color:var(--night);text-decoration:none;}
+    .papers li a:hover{color:var(--violet);text-decoration:underline;}
+    .papers li span{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-top:4px;}
+    ul.plain{list-style:none;padding:0;margin:0;}
+
+    /* rings */
+    .rings{position:relative;}
+    .ring-label{position:absolute;transform:translate(-50%,-50%);text-align:center;width:44%;}
+    .ring-label .body{color:var(--night);font-size:clamp(15px,1.4vw,20px);}
+    .ring-label.inner .label,.ring-label.inner .body{color:var(--white);}
+
+    /* growth */
+    .growth{position:relative;margin-top:56px;}
+    .milestones{display:grid;grid-template-columns:repeat(3,1fr);margin-top:-1px;}
+    .milestones div{padding:24px 24px 0 0;border-top:1.5px solid var(--rule-l);}
+    .milestones div:nth-child(3) h3{color:var(--coraldeep);}
+    .milestones h3{margin:10px 0 8px;}
+
+    /* ask */
+    .ask-num{font-size:clamp(110px,17vw,240px);}
+    .bar{display:flex;gap:8px;margin-top:56px;}
+    .bar div{height:56px;border-radius:28px;}
+    .alloc{display:flex;gap:8px;margin-top:20px;}
+    .alloc>div{flex:var(--f);}
+    .alloc .body{color:var(--white);margin-top:4px;}
+
+    footer.old{background:var(--night);color:var(--mute-d);padding:56px 0;font-size:15px;}
+    footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;}
+    footer a{color:var(--white);text-decoration:none;margin-left:24px;}
+    footer a:first-child{margin-left:0;}
+
+    .in{animation:focus .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 140ms);}
+    @keyframes focus{from{opacity:0;transform:translateY(24px);filter:blur(10px);}}
+    @media (prefers-reduced-motion:reduce){.in,.drift,.breathe,.bigcell .f,.escape{animation:none;} header.site,.totop{transition:none;} svg animate,svg animateTransform{display:none;}}
+
+    @media (max-width:900px){
+      .split,.split.rev{grid-template-columns:1fr;}
+      .split.rev>figure{order:2;}
+      .burger{display:block;}
+      .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;padding:8px 32px 24px;background:rgba(244,242,250,.97);backdrop-filter:blur(14px);box-shadow:0 12px 24px rgba(28,22,64,.12);display:none;}
+      header.site.open{background:rgba(244,242,250,.97);}
+      header.site.open .mark{color:var(--night);}
+      header.site.open .nav-links{display:flex;}
+      .nav-links a{color:var(--night);font-size:18px;padding:12px 0;width:100%;}
+      .nav-links a.cta{margin-top:12px;width:auto;background:var(--violet);border-color:var(--violet);color:var(--white);padding:12px 24px;}
+      .nav-links a.on::after{display:none;}
+      .foot-cols{gap:40px;}
+      .papers{columns:1;}
+      .milestones{grid-template-columns:1fr;}
+      .milestones div{padding-bottom:20px;}
+      .entry{grid-template-columns:1fr;}.entry li+li{margin-left:0;}.bigcell{width:86%;transform:translate(-50%,-70%);}.plate{min-height:480px;}
+      .ledger-row{flex-direction:column;gap:4px;}
+      .atlas-counts{position:static;display:flex;gap:32px;margin-top:20px;}
+      .atlas-counts div+div{margin-top:0;}
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site" id="site">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="biodynai home"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M44 9C52 10 58 17 58 26C58 31 55 34 56 39C57 46 51 54 42 55C35 56 31 52 24 54C15 56 7 49 7 40C7 33 11 30 10 24C9 15 18 7 28 8C31 8 33 9 35 9" fill="none" stroke="#5A3FF0" stroke-width="3" stroke-linecap="round"/><path d="M20 29C20 23 26 19 32 21C37 23 38 30 35 34C31 38 21 36 20 29Z" fill="none" stroke="#5A3FF0" stroke-width="2.4"/><circle cx="28.5" cy="28.5" r="3.4" fill="#5A3FF0"/><path d="M40 40C42 36 49 37 50 41C51 45 44 48 41 46C39 45 39 42 40 40Z" fill="none" stroke="#5A3FF0" stroke-width="2.2"/><path d="M42.5 42.5L44.5 40.5L45.5 44L47.5 41L48.5 43" fill="none" stroke="#5A3FF0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="47" cy="25" r="1.9" fill="#5A3FF0"/><circle cx="15" cy="45" r="1.6" fill="#5A3FF0"/><circle cx="39.5" cy="3.5" r="3" fill="#FFD3C2"/></svg><span>biodynai</span></a>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="#found">Findings</a>
+      <a href="#built">Atlases</a>
+      <a href="#product">What we do</a>
+      <a href="#gtm">Plan</a>
+      <a href="#team">Team</a>
+      <a href="#ask">Funding</a>
+      <a href="https://biodynai.com/blog.html">Blog</a>
+      <a class="btn cta" href="#contact">Contact</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+
+<!-- 0 · Cover: light page, the open cell on a sky plate -->
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <h1 class="in" style="--i:0">We open up<br>virtual cells.</h1>
+    <p class="lede in" style="--i:1">BiodynAI reads what biological foundation models have learned. We map the features inside single-cell, DNA and protein models, check them against known biology, and use them for audits now and discoveries next.</p>
+  </div>
+  <div class="wrap">
+    <div class="plate in" style="--i:2">
+      <div class="grain"></div>
+      
+      <div class="blob" style="right:4%;bottom:-30%;width:30%;height:80%;background:#B9AEF7;opacity:.4"></div>
+      <svg class="bigcell" viewBox="0 -6 64 70" role="img" aria-label="An open cell: a membrane with a gap, a nucleus, features scattered inside, and one feature slipping out through the gap.">
+        <g class="breathe">
+          <path d="M44 9C52 10 58 17 58 26C58 31 55 34 56 39C57 46 51 54 42 55C35 56 31 52 24 54C15 56 7 49 7 40C7 33 11 30 10 24C9 15 18 7 28 8C31 8 33 9 35 9" fill="rgba(251,250,255,.08)" stroke="#FBFAFF" stroke-width=".38" stroke-linecap="round"/>
+          <path d="M20 29C20 23 26 19 32 21C37 23 38 30 35 34C31 38 21 36 20 29Z" fill="rgba(251,250,255,.1)" stroke="#FBFAFF" stroke-width=".32"/>
+          <circle cx="28.5" cy="28.5" r="2.6" fill="#FBFAFF" opacity=".9"/>
+          <circle class="f" cx="25.6" cy="19.7" r="0.80" style="--k:0" fill="#FFD3C2" opacity="0.9"/><circle class="f" cx="39.3" cy="16.8" r="0.55" style="--k:1" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="14.4" cy="33.3" r="0.55" style="--k:2" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="13.6" cy="30.5" r="0.55" style="--k:3" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="29.8" cy="45.4" r="0.55" style="--k:4" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="17.2" cy="22.5" r="0.80" style="--k:5" fill="#FBFAFF" opacity="0.9"/><circle class="f" cx="38.4" cy="50.0" r="0.55" style="--k:6" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="36.2" cy="29.1" r="0.55" style="--k:7" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="48.1" cy="25.0" r="0.55" style="--k:8" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="18.1" cy="18.5" r="0.55" style="--k:0" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="25.0" cy="45.0" r="0.80" style="--k:1" fill="#FBFAFF" opacity="0.9"/><circle class="f" cx="19.6" cy="36.1" r="0.55" style="--k:2" fill="#FFD3C2" opacity="0.55"/><circle class="f" cx="38.8" cy="28.2" r="0.55" style="--k:3" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="35.0" cy="16.4" r="0.55" style="--k:4" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="14.5" cy="21.8" r="0.55" style="--k:5" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="40.6" cy="30.2" r="0.80" style="--k:6" fill="#FBFAFF" opacity="0.9"/><circle class="f" cx="25.2" cy="36.3" r="0.55" style="--k:7" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="45.4" cy="40.6" r="0.55" style="--k:8" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="22.3" cy="35.8" r="0.55" style="--k:0" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="34.1" cy="47.3" r="0.55" style="--k:1" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="42.6" cy="24.9" r="0.80" style="--k:2" fill="#FBFAFF" opacity="0.9"/><circle class="f" cx="29.6" cy="42.8" r="0.55" style="--k:3" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="18.4" cy="32.6" r="0.55" style="--k:4" fill="#FFD3C2" opacity="0.55"/><circle class="f" cx="13.6" cy="39.4" r="0.55" style="--k:5" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="44.1" cy="35.8" r="0.55" style="--k:6" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="48.8" cy="25.9" r="0.80" style="--k:7" fill="#FBFAFF" opacity="0.9"/><circle class="f" cx="41.2" cy="36.6" r="0.55" style="--k:8" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="36.4" cy="31.3" r="0.55" style="--k:0" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="31.9" cy="39.2" r="0.55" style="--k:1" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="14.5" cy="40.7" r="0.55" style="--k:2" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="46.5" cy="24.8" r="0.80" style="--k:3" fill="#FBFAFF" opacity="0.9"/><circle class="f" cx="28.2" cy="39.4" r="0.55" style="--k:4" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="12.9" cy="31.5" r="0.55" style="--k:5" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="19.1" cy="18.4" r="0.55" style="--k:6" fill="#FFD3C2" opacity="0.55"/><circle class="f" cx="14.5" cy="43.2" r="0.55" style="--k:7" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="17.4" cy="23.4" r="0.80" style="--k:8" fill="#FBFAFF" opacity="0.9"/><circle class="f" cx="28.4" cy="47.1" r="0.55" style="--k:0" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="15.4" cy="31.1" r="0.55" style="--k:1" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="35.1" cy="47.6" r="0.55" style="--k:2" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="27.1" cy="47.6" r="0.55" style="--k:3" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="19.4" cy="22.8" r="0.80" style="--k:4" fill="#FBFAFF" opacity="0.9"/><circle class="f" cx="36.7" cy="24.0" r="0.55" style="--k:5" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="12.2" cy="29.9" r="0.55" style="--k:6" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="33.7" cy="37.5" r="0.55" style="--k:7" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="40.4" cy="16.1" r="0.55" style="--k:8" fill="#FFD3C2" opacity="0.55"/><circle class="f" cx="48.7" cy="44.3" r="0.80" style="--k:0" fill="#FBFAFF" opacity="0.9"/><circle class="f" cx="16.3" cy="38.1" r="0.55" style="--k:1" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="20.8" cy="20.2" r="0.55" style="--k:2" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="26.3" cy="16.0" r="0.55" style="--k:3" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="16.3" cy="27.8" r="0.55" style="--k:4" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="37.8" cy="19.6" r="0.80" style="--k:5" fill="#FBFAFF" opacity="0.9"/><circle class="f" cx="27.3" cy="18.7" r="0.55" style="--k:6" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="46.8" cy="20.1" r="0.55" style="--k:7" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="34.2" cy="19.6" r="0.55" style="--k:8" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="34.8" cy="15.0" r="0.55" style="--k:0" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="48.3" cy="40.5" r="0.80" style="--k:1" fill="#FFD3C2" opacity="0.9"/><circle class="f" cx="19.0" cy="43.3" r="0.55" style="--k:2" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="34.4" cy="43.6" r="0.55" style="--k:3" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="47.8" cy="44.6" r="0.55" style="--k:4" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="46.4" cy="42.1" r="0.55" style="--k:5" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="21.5" cy="33.7" r="0.80" style="--k:6" fill="#FBFAFF" opacity="0.9"/><circle class="f" cx="26.9" cy="15.1" r="0.55" style="--k:7" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="13.2" cy="24.6" r="0.55" style="--k:8" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="22.9" cy="40.3" r="0.55" style="--k:0" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="52.2" cy="31.0" r="0.55" style="--k:1" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="52.1" cy="27.9" r="0.80" style="--k:2" fill="#FBFAFF" opacity="0.9"/><circle class="f" cx="21.3" cy="22.6" r="0.55" style="--k:3" fill="#FFD3C2" opacity="0.55"/><circle class="f" cx="20.3" cy="21.8" r="0.55" style="--k:4" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="38.2" cy="48.2" r="0.55" style="--k:5" fill="#FBFAFF" opacity="0.55"/><circle class="f" cx="47.3" cy="32.2" r="0.55" style="--k:6" fill="#FBFAFF" opacity="0.55"/>
+        </g>
+        <circle class="escape" cx="39.5" cy="12" r="1.6" fill="#FFD3C2"/>
+      </svg>
+      <ol class="entry">
+        <li><a href="#found"><span class="label">Findings</span><span>What models hide</span></a></li>
+        <li><a href="#built"><span class="label">Atlases</span><span>Five open maps</span></a></li>
+        <li><a href="#product"><span class="label">Work with us</span><span>Audits and evaluations</span></a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 1 · Problem -->
+<section id="problem">
+  <div class="blob" style="right:-8%;top:10%;width:46vw;height:46vw;background:var(--lilac);opacity:.35"></div>
+  <div class="blob" style="right:8%;top:28%;width:18vw;height:18vw;background:var(--peach);opacity:.8"></div>
+  <div class="grain"></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M44 9C52 10 58 17 58 26C58 31 55 34 56 39C57 46 51 54 42 55C35 56 31 52 24 54C15 56 7 49 7 40C7 33 11 30 10 24C9 15 18 7 28 8C31 8 33 9 35 9" fill="none" stroke="#5A3FF0" stroke-width="4.5" stroke-linecap="round"/><path d="M20 29C20 23 26 19 32 21C37 23 38 30 35 34C31 38 21 36 20 29Z" fill="none" stroke="#5A3FF0" stroke-width="3.5"/><circle cx="28.5" cy="28.5" r="3.4" fill="#5A3FF0"/></svg><p class="label">The problem</p></div>
+    <h1 style="max-width:900px">Biology now runs on models <span class="v">nobody can read.</span></h1>
+    <div class="split top" style="margin-top:64px">
+      <div>
+        <p class="label c">FDA · January 2025</p>
+        <p class="lede" style="margin-top:12px">Draft guidance asks for credibility evidence whenever AI informs a drug decision.</p>
+      </div>
+      <div class="stack">
+        <p class="body">Single-cell, DNA and protein foundation models are moving into target discovery. What they learn stays locked inside them.</p>
+        <p class="body">Most of what a model knows never reaches its outputs. It sits in internal features that nobody is mining.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · What we found inside -->
+<section class="alt" id="found">
+  <div class="grain"></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M44 9C52 10 58 17 58 26C58 31 55 34 56 39C57 46 51 54 42 55C35 56 31 52 24 54C15 56 7 49 7 40C7 33 11 30 10 24C9 15 18 7 28 8C31 8 33 9 35 9" fill="none" stroke="#5A3FF0" stroke-width="4.5" stroke-linecap="round"/><path d="M20 29C20 23 26 19 32 21C37 23 38 30 35 34C31 38 21 36 20 29Z" fill="none" stroke="#5A3FF0" stroke-width="3.5"/><circle cx="28.5" cy="28.5" r="3.4" fill="#5A3FF0"/></svg><p class="label">What we found inside</p></div>
+    <div class="split">
+      <div>
+        <p data-count class="num big">99.8%</p>
+        <p class="lede" style="margin-top:16px;max-width:520px">of the features we recover are invisible to standard methods such as PCA and SVD.</p>
+        <p class="label" style="margin-top:40px">Median causal specificity: 2.36× when a feature is switched on or off</p>
+      </div>
+      <figure>
+        <p class="label" style="margin-bottom:20px">48 transcription factors, switched on one at a time</p>
+        <svg role="img" aria-label="A grid of 48 dots standing for transcription factors. Three are lit in coral; the other 45 are pale." viewBox="0 0 748 372" preserveAspectRatio="xMidYMid meet">
+<defs><pattern id="in-dots" width="93" height="93" patternUnits="userSpaceOnUse"><circle cx="46.5" cy="46.5" r="26" fill="#D6D0EC"/></pattern></defs>
+<rect width="744" height="372" fill="url(#in-dots)"/>
+<circle cx="232.5" cy="46.5" r="26" class="tfdot" fill="#C2412A"/><circle cx="511.5" cy="139.5" r="26" class="tfdot" fill="#C2412A"/><circle cx="139.5" cy="325.5" r="26" class="tfdot" fill="#C2412A"/>
+<circle cx="232.5" cy="46.5" r="40" class="tfpulse" fill="none" stroke="#C2412A" stroke-width="2" opacity=".5"><animate attributeName="r" values="26;44;26" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0;.6" dur="3s" repeatCount="indefinite"/></circle>
+<circle cx="511.5" cy="139.5" r="40" class="tfpulse" fill="none" stroke="#C2412A" stroke-width="2" opacity=".5"><animate attributeName="r" values="26;44;26" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0;.6" dur="3s" repeatCount="indefinite"/></circle>
+<circle cx="139.5" cy="325.5" r="40" class="tfpulse" fill="none" stroke="#C2412A" stroke-width="2" opacity=".5"><animate attributeName="r" values="26;44;26" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0;.6" dur="3s" repeatCount="indefinite"/></circle>
+</svg>
+        <div class="tf"><p class="num">3 of 48</p><p class="body">give target-specific responses. The models learn co-expression, not regulation.</p></div>
+      </figure>
+    </div>
+    <p class="src">Source: Kendiukhov, <a href="https://arxiv.org/abs/2603.02952" target="_blank" rel="noopener">Sparse autoencoders reveal organized biological knowledge but minimal regulatory logic in single-cell foundation models</a>, arXiv:2603.02952.</p>
+  </div>
+</section>
+
+<!-- 3 · Already built -->
+<section id="built">
+  <div class="blob" style="left:-10%;bottom:-10%;width:40vw;height:40vw;background:var(--lilac);opacity:.25"></div>
+  <div class="grain"></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M44 9C52 10 58 17 58 26C58 31 55 34 56 39C57 46 51 54 42 55C35 56 31 52 24 54C15 56 7 49 7 40C7 33 11 30 10 24C9 15 18 7 28 8C31 8 33 9 35 9" fill="none" stroke="#5A3FF0" stroke-width="4.5" stroke-linecap="round"/><path d="M20 29C20 23 26 19 32 21C37 23 38 30 35 34C31 38 21 36 20 29Z" fill="none" stroke="#5A3FF0" stroke-width="3.5"/><circle cx="28.5" cy="28.5" r="3.4" fill="#5A3FF0"/></svg><p class="label">Already built</p></div>
+    <div class="split rev">
+      <figure class="atlas-fig fromr">
+        <svg role="img" aria-label="Two clouds of dots, one per atlas. Geneformer's cloud of 82,525 features is about three times the area of scGPT's 24,527. Darker dots are features that match known biology." viewBox="30 60 960 660" preserveAspectRatio="xMidYMid meet">
+<path d="M300 464a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M306 311a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M166 334a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M572 439a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M95 482a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M466 460a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M137 181a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M426 361a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M467 257a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M279 350a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M187 413a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M366 574a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M111 486a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M614 424a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M379 166a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M486 263a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M165 282a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M609 454a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M162 155a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M432 240a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M157 515a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M411 450a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M622 456a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M468 468a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M320 541a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M164 567a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M427 486a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M216 296a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M614 305a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M588 229a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M197 477a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M435 397a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M317 422a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M483 370a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M656 410a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M446 414a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M265 486a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M419 275a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M305 358a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M343 533a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M532 176a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M391 562a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M565 321a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M545 325a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M405 485a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M138 190a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M191 172a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M357 183a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M213 580a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M445 445a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M597 234a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M383 394a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M614 330a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M80 472a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M425 260a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M344 544a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M224 515a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M84 494a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M313 365a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M646 376a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M461 534a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M319 171a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M547 495a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M358 512a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M389 179a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M88 353a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M511 321a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M512 494a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M500 428a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M594 468a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M291 284a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M175 482a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M652 354a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M169 355a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M349 333a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M542 388a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M192 234a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M652 475a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M489 455a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M634 429a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M342 466a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M426 245a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M164 189a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M176 415a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M457 439a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M495 408a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M289 508a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M367 225a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M332 400a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M357 403a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M454 335a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M446 209a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M234 123a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M287 163a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M199 460a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M609 470a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M352 479a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M539 209a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M325 500a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M476 521a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M330 634a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M593 336a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M286 520a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M557 371a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M530 461a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M404 380a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M305 493a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M154 269a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M358 151a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M292 123a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M481 360a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M315 156a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M642 437a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M327 128a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M507 520a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M246 165a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M487 490a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M591 521a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M338 371a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M440 147a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M120 366a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M312 312a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M343 235a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M506 433a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M338 249a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M157 376a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M384 159a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M455 479a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M349 221a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M324 358a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M230 172a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M278 240a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M137 351a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M667 334a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M197 414a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M417 570a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M504 522a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M455 196a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M563 222a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M477 492a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M602 268a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M499 286a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M216 492a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M605 368a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M221 506a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M594 517a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M287 625a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M358 509a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M216 362a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M135 559a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M343 311a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M361 153a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M170 398a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M520 350a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M258 247a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M421 464a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M242 401a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M368 507a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M356 197a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M515 424a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M469 351a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M336 503a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M182 476a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M534 257a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M353 368a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M115 534a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M494 148a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M516 347a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M455 437a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M92 339a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M614 288a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M186 181a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M125 423a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M635 429a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M391 627a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M470 468a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M422 416a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M112 338a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M240 453a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M330 354a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M287 544a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M608 315a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M523 246a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M372 504a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M620 314a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M91 372a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M213 436a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M202 145a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M298 260a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M534 342a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M423 253a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M407 602a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M269 623a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M480 505a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M403 418a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M322 102a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M355 322a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M255 227a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M226 481a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M321 527a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M466 344a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M450 210a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M569 427a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M140 556a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M425 523a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M402 342a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M110 499a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M364 316a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M436 385a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M501 304a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M602 314a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M288 500a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M638 376a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M580 262a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M234 458a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M151 451a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M481 320a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M447 151a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M483 157a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M212 274a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M274 517a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M375 296a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M448 592a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M592 412a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M210 608a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M303 195a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M378 543a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M163 218a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M299 289a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M452 247a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M176 303a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M346 250a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M359 504a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M194 297a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M451 166a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M460 365a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M527 407a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M460 450a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M536 300a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M502 235a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M456 341a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M147 249a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M449 465a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M542 381a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M296 265a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M301 483a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M452 403a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M167 492a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M211 447a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M245 617a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M264 558a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M226 506a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M262 461a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M96 483a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M161 171a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M573 483a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M198 509a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M462 484a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M282 377a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M567 250a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M398 537a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M157 351a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M309 117a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M415 291a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M162 253a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M232 263a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M140 469a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M122 469a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M200 379a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M381 132a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M252 385a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M504 498a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M292 367a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M296 311a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M327 133a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M282 365a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M324 128a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M362 262a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M492 284a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M406 276a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M534 500a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M525 226a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M217 247a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M603 358a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M354 311a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M461 465a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M509 470a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M198 239a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M570 492a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M555 197a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M221 450a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M225 227a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M360 627a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M226 443a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M624 455a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M471 333a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M98 361a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M292 508a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M648 446a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M350 186a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M373 457a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M213 571a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M256 136a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M155 311a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M332 585a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M504 343a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M492 264a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M173 206a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M65 417a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M102 458a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M288 454a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M266 169a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M266 151a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M585 453a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M165 555a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M486 139a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M525 171a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M161 187a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M439 420a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M364 248a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M268 529a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M301 594a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M581 327a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M94 462a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M201 556a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M210 340a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M325 492a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M556 507a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M608 487a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M263 144a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M191 469a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M430 320a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M543 259a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M136 545a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M249 496a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M210 172a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M475 283a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M270 133a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M429 458a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M228 355a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M630 334a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M612 528a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M334 193a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M443 573a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M472 446a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M311 402a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M125 512a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M277 191a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M208 234a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M515 533a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M535 273a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M221 431a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M304 121a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M398 147a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M219 229a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0" fill="#B9AEF7"/><path d="M564 412a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M445 405a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M176 291a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M425 443a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M251 598a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M461 557a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M229 244a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M493 415a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M267 210a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M259 560a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M431 153a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M334 226a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M467 358a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M487 524a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M272 174a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M96 406a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M574 396a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M122 529a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M546 458a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M483 142a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M478 342a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M380 557a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M566 374a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M190 519a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M103 349a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M323 314a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M560 199a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M562 500a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M390 475a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M513 467a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M262 302a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M354 529a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M282 441a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M136 410a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M669 408a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M234 352a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M533 199a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M283 482a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M472 159a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M322 406a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M525 395a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M341 594a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M385 496a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M477 212a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M583 481a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M598 242a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M557 340a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M100 523a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M335 260a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M617 343a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M215 531a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M354 516a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M371 576a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M120 368a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M227 412a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M249 543a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M540 276a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M181 245a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M130 428a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M45 406a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M261 130a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M421 286a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M421 120a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M469 521a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M418 514a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M154 310a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M83 491a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M111 273a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M422 405a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M276 207a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M638 485a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M616 495a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M631 472a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M343 466a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M200 348a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M220 370a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M331 171a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M439 543a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M61 378a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M176 490a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M194 576a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M466 403a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M613 495a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M298 546a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M368 635a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M130 400a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M426 553a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M523 374a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M214 469a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M556 236a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M456 139a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M364 417a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M117 293a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M169 211a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M336 104a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M91 399a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M300 311a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M512 422a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M247 390a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M470 295a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M575 390a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M469 341a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M392 624a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M306 374a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M584 374a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M187 415a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M237 596a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M637 373a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M416 291a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M345 429a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M575 208a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M146 181a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M580 297a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M332 190a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M340 428a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M460 327a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M274 592a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M166 310a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M204 372a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M391 446a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M303 438a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M155 471a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M222 480a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M99 365a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M454 275a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M642 299a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M390 341a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M624 416a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M247 252a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M179 200a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M340 407a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M365 419a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M246 519a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M438 148a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M210 366a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M216 373a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M391 542a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M196 143a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M545 432a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M525 305a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M365 383a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M500 343a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M174 562a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M351 114a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M267 489a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M335 598a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M404 355a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M379 555a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M358 439a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M348 448a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M544 479a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M353 122a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M100 533a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M201 364a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M67 409a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M523 152a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M600 335a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M339 608a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M396 531a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M349 579a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M272 271a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M424 178a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M294 307a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M336 249a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M664 379a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M103 511a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M230 396a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M596 389a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M532 489a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M394 461a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M537 295a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M415 274a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M390 246a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M110 510a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M423 269a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M472 464a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M591 422a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M359 317a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M154 429a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M609 401a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M224 400a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M537 468a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M157 366a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M470 340a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M470 315a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M532 434a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M399 504a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M174 364a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M491 396a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M225 139a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M229 248a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M612 534a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M406 237a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M175 552a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M229 410a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M426 247a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M150 164a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M130 257a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M351 381a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M479 392a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M198 252a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M329 337a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M549 373a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M396 574a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M232 305a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M361 474a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M616 386a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M179 309a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M613 281a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M584 424a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M596 386a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M435 570a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M409 266a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M413 147a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M654 380a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M345 189a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M363 423a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M317 235a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M412 180a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M386 347a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M346 501a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M344 108a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M352 216a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M377 627a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M194 140a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M259 133a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M194 306a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M417 577a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M629 491a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M389 405a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M601 532a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M421 380a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M633 471a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M471 446a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M402 402a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M239 264a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M519 388a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M232 483a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M508 199a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M561 404a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M420 308a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M413 269a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M502 371a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M583 375a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M68 383a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M448 544a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M187 572a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M336 632a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M285 189a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M222 254a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M396 342a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M402 503a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M379 552a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M361 153a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M460 526a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M393 167a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M511 501a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M420 508a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M359 524a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M290 474a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M518 470a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M644 346a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M126 501a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M517 192a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M257 567a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0" fill="#5A3FF0"/>
+<path d="M891 615a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M827 437a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M690 606a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M714 494a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M719 432a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M856 670a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M906 627a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M833 679a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M675 641a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M912 568a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M666 619a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M742 621a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M828 690a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M905 655a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M666 581a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M711 655a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M864 438a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M737 544a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M850 484a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M851 498a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M733 612a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M728 589a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M782 547a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M970 570a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M813 690a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M835 428a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M845 677a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M711 534a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M803 615a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M754 562a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M671 566a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M960 566a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M714 443a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M844 550a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M704 470a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M934 581a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M726 429a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M711 689a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M715 636a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M826 655a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M850 477a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M704 558a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M707 451a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M755 668a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M692 461a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M944 591a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M874 563a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M914 498a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M751 452a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M801 513a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M811 586a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M736 485a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M866 442a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M713 531a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M760 651a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M748 649a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M689 448a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M847 455a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M907 568a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M748 585a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M746 506a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M938 633a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M780 488a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M946 600a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M759 426a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M790 517a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M693 470a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M792 706a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M793 544a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M940 571a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M740 678a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M753 563a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M706 643a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M661 606a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M678 647a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M945 515a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M958 541a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M717 511a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M645 621a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M691 646a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M661 476a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M830 486a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M888 561a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M676 613a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M954 596a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M860 432a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M892 453a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M729 430a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M767 596a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M844 682a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M718 575a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M933 630a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M809 489a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M661 577a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M860 673a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M710 645a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M692 621a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M819 585a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M711 510a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M771 557a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M880 483a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M944 517a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M820 620a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M832 577a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M835 540a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M791 671a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M686 448a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M729 579a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M793 648a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M817 533a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0" fill="#FFB9A3"/><path d="M735 506a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M816 469a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M924 586a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M916 521a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M654 551a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M858 466a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M650 637a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M770 588a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M779 653a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M821 686a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M917 520a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M733 603a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M848 450a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M702 576a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M948 562a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M779 632a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M757 657a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M668 611a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M738 485a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M948 607a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M927 487a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M747 498a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M850 593a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M757 608a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M927 485a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M674 477a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M714 438a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M641 613a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M730 572a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M665 582a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M715 628a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M673 553a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M823 544a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M768 445a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M709 677a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M679 612a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M841 489a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M748 633a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M895 488a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M889 585a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M919 505a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M710 450a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M692 481a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M762 498a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M736 473a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M923 598a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M856 573a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M900 511a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M918 548a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M809 575a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M944 564a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M813 574a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M788 496a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M630 595a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M817 522a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M703 650a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M717 490a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M708 527a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M960 614a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M749 431a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M728 661a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M864 432a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M713 526a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M875 530a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M682 484a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M792 689a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M828 463a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M893 489a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M826 620a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M905 558a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M908 633a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M813 503a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M970 591a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M713 529a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M818 465a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M796 589a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M629 597a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M705 506a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M742 478a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M803 589a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0" fill="#C2412A"/>
+
+</svg>
+        <div class="atlas-counts">
+          <div><p class="label">Geneformer</p><p data-count class="num">82,525</p></div>
+          <div><p class="label c">scGPT</p><p data-count class="num" style="font-size:clamp(28px,3.1vw,44px)">24,527</p></div>
+        </div>
+      </figure>
+      <div>
+        <h2>Open feature atlases.</h2>
+        <p class="body" style="margin-top:24px">Over 107,000 features mapped across 30 layers of Geneformer and scGPT. 29 to 59% of them match known biology in GO, KEGG, Reactome, STRING and TRRUST. Anyone can browse them.</p>
+        <div class="ledger">
+          <div class="ledger-row"><div class="k"><h3><a href="https://biodyn-ai.github.io/geneformer-atlas/" target="_blank" rel="noopener">Geneformer atlas ↗</a></h3></div><p class="vv">Single-cell transcriptomics</p></div>
+          <div class="ledger-row"><div class="k"><h3><a href="https://biodyn-ai.github.io/scgpt-atlas/" target="_blank" rel="noopener">scGPT atlas ↗</a></h3></div><p class="vv">Single-cell transcriptomics</p></div>
+          <div class="ledger-row"><div class="k"><h3><a href="https://biodyn-ai.github.io/novae-atlas/" target="_blank" rel="noopener">Novae atlas ↗</a></h3></div><p class="vv">Spatial transcriptomics</p></div>
+          <div class="ledger-row"><div class="k"><h3><a href="https://biodyn-ai.github.io/c2s-atlas/" target="_blank" rel="noopener">C2S-Scale atlas ↗</a></h3></div><p class="vv">Cell-to-sentence language model</p></div>
+          <div class="ledger-row"><div class="k"><h3><a href="https://biodyn-ai.github.io/maxtoki-atlas/" target="_blank" rel="noopener">MaxToki atlas ↗</a></h3></div><p class="vv">Single-cell foundation model</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="split top" style="margin-top:clamp(72px,9vw,120px)">
+      <div>
+        <p data-count class="num" style="font-size:clamp(80px,10vw,140px);color:var(--violet)">22</p>
+        <p class="lede" style="margin-top:12px">papers and preprints, 15 of them peer reviewed.</p>
+        <p class="body" style="margin-top:24px">We also run the SONDE evaluation platform with SecureBio, and we have built our own tensor-network model for gene regulatory network inference.</p>
+      </div>
+      <div>
+        <p class="label">Selected work</p>
+        <ul class="plain papers">
+          <li><a href="https://academic.oup.com/bioinformatics/advance-article/doi/10.1093/bioinformatics/btag379/8708321" target="_blank" rel="noopener">Causal Circuit Tracing Reveals Distinct Computational Architectures in Single-Cell Foundation Models</a><span>Bioinformatics</span></li>
+          <li><a href="https://arxiv.org/abs/2603.02952" target="_blank" rel="noopener">Sparse autoencoders reveal organized biological knowledge but minimal regulatory logic in single-cell foundation models</a><span>arXiv:2603.02952</span></li>
+          <li><a href="https://www.sciencedirect.com/science/article/pii/S1532046426000808" target="_blank" rel="noopener">Sparse Autoencoders Reveal Interpretable Cell-Type Programs in Single-Cell Foundation Model Representations</a><span>Journal of Biomedical Informatics</span></li>
+          <li><a href="https://www.sciencedirect.com/science/article/pii/S1532046426001048?via%3Dihub" target="_blank" rel="noopener">Causal intervention validation of gene regulatory signals in scGPT</a><span>Journal of Biomedical Informatics</span></li>
+          <li><a href="https://arxiv.org/abs/2603.10261" target="_blank" rel="noopener">Discovery of a Hematopoietic Manifold in scGPT Yields a Method for Extracting Performant Algorithms from Biological Foundation Model Internals</a><span>arXiv:2603.10261</span></li>
+          <li><a href="https://www.sciencedirect.com/science/article/pii/S1476927126005657" target="_blank" rel="noopener">Mechanistic interpretability of a plant genomic foundation model</a><span>Computational Biology and Chemistry</span></li>
+        </ul>
+        <p class="src">Full list on <a href="https://biodynai.com/#publications">biodynai.com</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · What we sell now -->
+<section class="alt" id="product">
+  <div class="grain"></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M44 9C52 10 58 17 58 26C58 31 55 34 56 39C57 46 51 54 42 55C35 56 31 52 24 54C15 56 7 49 7 40C7 33 11 30 10 24C9 15 18 7 28 8C31 8 33 9 35 9" fill="none" stroke="#5A3FF0" stroke-width="4.5" stroke-linecap="round"/><path d="M20 29C20 23 26 19 32 21C37 23 38 30 35 34C31 38 21 36 20 29Z" fill="none" stroke="#5A3FF0" stroke-width="3.5"/><circle cx="28.5" cy="28.5" r="3.4" fill="#5A3FF0"/></svg><p class="label">What we offer now</p></div>
+    <h2 style="margin-bottom:24px">Interpretability <span class="v">as a service.</span></h2>
+    <div class="split rev">
+      <figure>
+        <svg role="img" aria-label="Diagram: data goes into a cell-shaped model and a prediction comes out. Most auditors only test the output. Our probe goes inside the cell and reads the features there." viewBox="0 0 1100 640" preserveAspectRatio="xMidYMid meet">
+<defs><marker id="pn-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8E86B5"/></marker></defs>
+<path d="M20 360H230" stroke="#8E86B5" stroke-width="3" marker-end="url(#pn-ar)"/>
+<path d="M890 360H1080" stroke="#8E86B5" stroke-width="3" marker-end="url(#pn-ar)"/>
+<path d="M560 110C720 108 850 200 856 330C862 470 760 600 580 606C420 612 270 520 262 370C254 220 390 112 560 110Z" fill="#FBFAFF" stroke="#5A3FF0" stroke-width="4"/>
+<path d="M425 377a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M489 399a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M611 195a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M435 259a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M713 351a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M616 500a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M562 452a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M675 395a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M656 504a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M501 474a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M524 526a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M376 252a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M774 336a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M633 232a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M745 386a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M508 227a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M452 462a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M460 199a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M406 325a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M532 368a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M579 406a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M650 450a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M486 289a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M697 261a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M419 216a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M565 243a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M698 489a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M698 301a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M477 328a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M745 434a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M432 497a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M393 471a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M352 361a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M513 434a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M340 293a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M661 203a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M443 423a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M583 534a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M759 284a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M337 419a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M384 415a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" fill="#D6D0EC"/>
+<path d="M610 284a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M552 317a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M654 296a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M618 396a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M610 347a11 11 0 1 0 22 0a11 11 0 1 0 -22 0" fill="#5A3FF0"/>
+<circle cx="610" cy="330" r="86" fill="none" stroke="#C2412A" stroke-width="3"/>
+<path d="M690 20C680 120 676 200 668 262" fill="none" stroke="#C2412A" stroke-width="3" stroke-dasharray="10 10"><animate attributeName="stroke-dashoffset" values="0;-40" dur="1.6s" repeatCount="indefinite"/></path>
+<text x="720" y="22" fill="#C2412A" style="font-family:var(--fl);font-weight:600;letter-spacing:5px;font-size:22px">WE READ HERE</text><text x="20" y="410" fill="#5C5878" style="font-family:var(--fl);font-weight:600;letter-spacing:5px;font-size:22px">CELLS IN</text><text x="1080" y="410" text-anchor="end" fill="#5C5878" style="font-family:var(--fl);font-weight:600;letter-spacing:5px;font-size:22px">OTHERS TEST</text><text x="1080" y="442" text-anchor="end" fill="#5C5878" style="font-family:var(--fl);font-weight:600;letter-spacing:5px;font-size:22px">OUTPUTS</text></svg>
+      </figure>
+      <div class="stack">
+        <p class="lede">Audits, optimisation and biosecurity evaluations, all read from the model’s internals rather than its outputs.</p>
+        <p class="body">Everyone else tests what goes into a model and what comes out. We open the cell and read the features inside it.</p>
+        <p class="body">We work with developers, users and independent evaluators of biological foundation models: contracts, recurring audits, licences and an automated evaluation platform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Where it goes -->
+<section class="dawn" id="next">
+  <div class="grain"></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M44 9C52 10 58 17 58 26C58 31 55 34 56 39C57 46 51 54 42 55C35 56 31 52 24 54C15 56 7 49 7 40C7 33 11 30 10 24C9 15 18 7 28 8C31 8 33 9 35 9" fill="none" stroke="#1C1640" stroke-width="4.5" stroke-linecap="round"/><path d="M20 29C20 23 26 19 32 21C37 23 38 30 35 34C31 38 21 36 20 29Z" fill="none" stroke="#1C1640" stroke-width="3.5"/><circle cx="28.5" cy="28.5" r="3.4" fill="#1C1640"/></svg><p class="label">Where it goes</p></div>
+    <div class="split">
+      <div>
+        <h1 style="font-size:clamp(48px,6.4vw,96px)">The discovery layer for biological AI.</h1>
+        <p class="body" style="margin-top:32px;max-width:480px">Each ring funds the next. Services earn revenue and relationships. Our own discoveries capture the value.</p>
+      </div>
+      <figure class="rings">
+        <svg role="img" aria-label="Three nested, cell-like rings. Services sit at the centre, discovery as a service wraps around them, and our own discoveries form the outer ring." viewBox="930 110 880 880" preserveAspectRatio="xMidYMid meet"><defs><filter id="px-g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><filter id="px-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter></defs>
+<path d="M1778 566C1781 633 1734 712 1694 770C1655 829 1600 883 1541 915C1482 946 1409 956 1340 960C1271 963 1189 965 1127 935C1065 905 997 842 969 780C941 719 956 636 958 566C961 496 955 421 984 360C1013 300 1072 241 1131 205C1191 168 1272 136 1340 140C1408 143 1480 186 1537 225C1594 263 1639 313 1679 370C1720 427 1776 499 1778 566Z" fill="#FBFAFF" opacity=".28"/><path d="M1778 566C1781 633 1734 712 1694 770C1655 829 1600 883 1541 915C1482 946 1409 956 1340 960C1271 963 1189 965 1127 935C1065 905 997 842 969 780C941 719 956 636 958 566C961 496 955 421 984 360C1013 300 1072 241 1131 205C1191 168 1272 136 1340 140C1408 143 1480 186 1537 225C1594 263 1639 313 1679 370C1720 427 1776 499 1778 566Z" fill="none" stroke="#1C1640" stroke-width="2" stroke-dasharray="4 12" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 1340 566;360 1340 566" dur="240s" repeatCount="indefinite"/></path>
+<path d="M1617 566C1614 613 1600 665 1576 702C1552 740 1510 768 1471 792C1431 817 1386 845 1340 849C1294 853 1232 843 1195 817C1158 792 1138 737 1116 695C1095 653 1070 611 1067 566C1064 521 1078 469 1100 427C1121 386 1156 337 1196 316C1236 295 1294 295 1340 299C1386 303 1428 321 1470 341C1512 361 1568 383 1593 420C1617 458 1620 519 1617 566Z" fill="#FBFAFF" opacity=".45"/><path d="M1617 566C1614 613 1600 665 1576 702C1552 740 1510 768 1471 792C1431 817 1386 845 1340 849C1294 853 1232 843 1195 817C1158 792 1138 737 1116 695C1095 653 1070 611 1067 566C1064 521 1078 469 1100 427C1121 386 1156 337 1196 316C1236 295 1294 295 1340 299C1386 303 1428 321 1470 341C1512 361 1568 383 1593 420C1617 458 1620 519 1617 566Z" fill="none" stroke="#1C1640" stroke-width="2.5"/>
+<path d="M1488 566C1491 589 1481 620 1468 640C1454 659 1429 672 1407 683C1386 693 1363 701 1340 701C1317 702 1293 695 1271 686C1249 676 1216 663 1206 643C1196 623 1205 590 1208 566C1211 542 1215 521 1225 500C1235 479 1248 453 1267 440C1287 427 1316 421 1340 421C1364 422 1393 429 1411 443C1429 457 1436 483 1448 503C1461 524 1485 543 1488 566Z" fill="#5A3FF0"/><circle cx="1400" cy="516" r="40" fill="#FFD3C2" opacity=".6" filter="url(#px-b)"/>
+</svg>
+        <div class="ring-label" style="left:46.6%;top:12.4%;"><p class="label">03</p><p class="body">Our own discoveries</p></div>
+        <div class="ring-label" style="left:46.6%;top:28.5%;"><p class="label">02</p><p class="body">Discovery as a service</p></div>
+        <div class="ring-label inner" style="left:46.6%;top:51.5%;"><p class="label">Now</p><p class="body">Services</p></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Who we work with -->
+<section id="market">
+  <div class="blob" style="right:-12%;top:-10%;width:40vw;height:40vw;background:var(--peach);opacity:.45"></div>
+  <div class="grain"></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M44 9C52 10 58 17 58 26C58 31 55 34 56 39C57 46 51 54 42 55C35 56 31 52 24 54C15 56 7 49 7 40C7 33 11 30 10 24C9 15 18 7 28 8C31 8 33 9 35 9" fill="none" stroke="#5A3FF0" stroke-width="4.5" stroke-linecap="round"/><path d="M20 29C20 23 26 19 32 21C37 23 38 30 35 34C31 38 21 36 20 29Z" fill="none" stroke="#5A3FF0" stroke-width="3.5"/><circle cx="28.5" cy="28.5" r="3.4" fill="#5A3FF0"/></svg><p class="label">Who we work with</p></div>
+    <h2>Collaborators</h2>
+    <div class="split top" style="margin-top:48px;grid-template-columns:7fr 5fr">
+      <div>
+        <p class="label">Startups and organisations</p>
+        <div class="ledger" style="margin-top:16px">
+          <div class="ledger-row"><div class="k"><h3>FoldGuard Bio</h3></div><p class="vv">Dangerous viral genome detection</p></div>
+          <div class="ledger-row"><div class="k"><h3>SecureBio</h3></div><p class="vv">The SONDE project</p></div>
+          <div class="ledger-row"><div class="k"><h3>Apart Research</h3></div><p class="vv">DNA sequence classification</p></div>
+          <div class="ledger-row"><div class="k"><h3>Biocompile</h3></div><p class="vv">Knowledge-discovery pipelines</p></div>
+        </div>
+      </div>
+      <div>
+        <p class="label">Academia</p>
+        <div class="ledger" style="margin-top:16px">
+          <div class="ledger-row"><div class="k" style="flex:1"><h3>University of Tübingen</h3></div></div>
+          <div class="ledger-row"><div class="k" style="flex:1"><h3>Université Paris-Saclay</h3></div></div>
+          <div class="ledger-row"><div class="k" style="flex:1"><h3><a href="https://www.theodorislab.gladstone.org" target="_blank" rel="noopener" style="color:inherit">Theodoris Lab, Gladstone</a></h3></div></div>
+        </div>
+        <p class="label" style="margin-top:40px">Research engagements</p>
+        <p class="body" style="margin-top:8px">InstaDeep (Nucleotide Transformer), GenBio AI (GenBio-PathFM)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Who buys first -->
+<section class="alt" id="customers">
+  <div class="grain"></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M44 9C52 10 58 17 58 26C58 31 55 34 56 39C57 46 51 54 42 55C35 56 31 52 24 54C15 56 7 49 7 40C7 33 11 30 10 24C9 15 18 7 28 8C31 8 33 9 35 9" fill="none" stroke="#5A3FF0" stroke-width="4.5" stroke-linecap="round"/><path d="M20 29C20 23 26 19 32 21C37 23 38 30 35 34C31 38 21 36 20 29Z" fill="none" stroke="#5A3FF0" stroke-width="3.5"/><circle cx="28.5" cy="28.5" r="3.4" fill="#5A3FF0"/></svg><p class="label">Who we serve first</p></div>
+    <div class="split">
+      <div>
+        <h2>Teams that already build <span class="v">biological foundation models.</span></h2>
+        <p class="body" style="margin-top:28px">They move faster than big pharma, and they need to show what their models know. Safety institutes follow for evaluations. Pharma that runs its own models comes in with discovery.</p>
+      </div>
+      <div>
+        <p class="num" style="font-size:clamp(44px,5.6vw,84px);white-space:nowrap">$3.6B <span class="v">→</span> $16.5B</p>
+        <p class="label" style="margin-top:20px">AI drug discovery market, 2024 to 2034 · Precedence Research</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Go to market -->
+<section id="gtm">
+  <div class="grain"></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M44 9C52 10 58 17 58 26C58 31 55 34 56 39C57 46 51 54 42 55C35 56 31 52 24 54C15 56 7 49 7 40C7 33 11 30 10 24C9 15 18 7 28 8C31 8 33 9 35 9" fill="none" stroke="#5A3FF0" stroke-width="4.5" stroke-linecap="round"/><path d="M20 29C20 23 26 19 32 21C37 23 38 30 35 34C31 38 21 36 20 29Z" fill="none" stroke="#5A3FF0" stroke-width="3.5"/><circle cx="28.5" cy="28.5" r="3.4" fill="#5A3FF0"/></svg><p class="label">The plan · 18 months, then the category</p></div>
+    <h2 style="max-width:1000px">Land with model builders, grow into pharma, <span class="v">become the layer.</span></h2>
+    <div class="growth">
+      <figure><svg role="img" aria-label="A growth curve rising from left to right, with three milestones: paid audits, safety evaluations, and a first discovery deal at the top." viewBox="0 280 1664 504" preserveAspectRatio="xMidYMid meet">
+<defs><linearGradient id="gt-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9AEF7" stop-opacity=".45"/><stop offset="1" stop-color="#B9AEF7" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 740C620 730 1100 560 1600 300V784H0Z" fill="url(#gt-f)"/>
+<path d="M0 740C620 730 1100 560 1600 300" fill="none" stroke="#5A3FF0" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.6s" begin="indefinite" fill="freeze"/></path>
+<path d="M606 674V784M1151 508V784M1600 300V784" stroke="#D6D0EC" stroke-width="2" stroke-dasharray="6 8"/>
+<circle cx="606" cy="674" r="14" fill="#5A3FF0"/><circle cx="1151" cy="508" r="14" fill="#5A3FF0"/>
+<circle cx="1600" cy="300" r="40" fill="#C2412A" opacity=".16"/><circle cx="1600" cy="300" r="18" fill="#C2412A"/>
+</svg></figure>
+      <div class="milestones">
+        <div><p class="label">Months 0–6</p><h3>Paid audits</h3><p class="body">For foundation model developers</p></div>
+        <div><p class="label">Months 6–12</p><h3>Safety evaluations</h3><p class="body">With biosecurity organisations and government</p></div>
+        <div><p class="label">Months 12–18</p><h3>First discovery deal</h3><p class="body">Paid R&amp;D with a pharma that runs its own models</p></div>
+      </div>
+    </div>
+    <p class="body" style="margin-top:48px;max-width:760px">Every model we audit also gets an open atlas. Open atlases bring developers to us, and paid audits fund the next model.</p>
+    <div class="ledger" style="margin-top:64px">
+      <div class="ledger-row"><div class="k"><p class="label">Beyond 18 months</p></div><div class="vv"><h3 style="color:var(--night)">Acquisition, or the category itself.</h3><p class="body" style="margin-top:10px">Every biological model will need an audit, and the readout is how the next generation gets built. The buyers who need that layer and cannot build it are the prediction platforms, the pharmas running their own models, and the interpretability companies that have language models but no biology.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Landscape -->
+<section class="alt" id="landscape">
+  <div class="grain"></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M44 9C52 10 58 17 58 26C58 31 55 34 56 39C57 46 51 54 42 55C35 56 31 52 24 54C15 56 7 49 7 40C7 33 11 30 10 24C9 15 18 7 28 8C31 8 33 9 35 9" fill="none" stroke="#5A3FF0" stroke-width="4.5" stroke-linecap="round"/><path d="M20 29C20 23 26 19 32 21C37 23 38 30 35 34C31 38 21 36 20 29Z" fill="none" stroke="#5A3FF0" stroke-width="3.5"/><circle cx="28.5" cy="28.5" r="3.4" fill="#5A3FF0"/></svg><p class="label">Landscape</p></div>
+    <div class="split">
+      <div>
+        <h2>An open corner of the map.</h2>
+        <p class="body" style="margin-top:28px">Interpretability teams study language models. Bio-model companies sell predictions, not explanations. Nobody yet does both.</p>
+      </div>
+      <figure><svg role="img" aria-label="Two-axis map. Horizontal: language models to biological models. Vertical: predictions to explanations." viewBox="0 -10 1064 720" preserveAspectRatio="xMidYMid meet">
+<path d="M532 40V650M40 345H1030" stroke="#C9C2E6" stroke-width="2" fill="none"/>
+<circle cx="250" cy="200" r="14" fill="#8E86B5"/>
+<circle cx="780" cy="510" r="14" fill="#8E86B5"/>
+<circle cx="860" cy="150" r="54" fill="#5A3FF0" opacity=".16"/>
+<circle cx="860" cy="150" r="20" fill="#5A3FF0"/>
+<text x="40" y="690" fill="#5C5878" style="font-family:var(--fl);font-weight:600;letter-spacing:5px;font-size:22px">← LANGUAGE MODELS</text><text x="1030" y="690" text-anchor="end" fill="#5C5878" style="font-family:var(--fl);font-weight:600;letter-spacing:5px;font-size:22px">BIOLOGICAL MODELS →</text><text x="552" y="20" fill="#5C5878" style="font-family:var(--fl);font-weight:600;letter-spacing:5px;font-size:22px">EXPLANATIONS ↑</text><text x="280" y="208" fill="#5C5878" style="font-family:var(--fb);font-size:30px">Interpretability labs</text><text x="1020" y="572" text-anchor="end" fill="#5C5878" style="font-family:var(--fb);font-size:30px">Bio foundation model companies</text><text x="1040" y="266" text-anchor="end" fill="#5A3FF0" style="font-family:var(--fd);font-weight:300;font-size:64px;letter-spacing:-1px">BiodynAI</text></svg></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · Who else is here -->
+<section id="players">
+  <div class="blob" style="left:-10%;top:20%;width:36vw;height:36vw;background:var(--lilac);opacity:.25"></div>
+  <div class="grain"></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M44 9C52 10 58 17 58 26C58 31 55 34 56 39C57 46 51 54 42 55C35 56 31 52 24 54C15 56 7 49 7 40C7 33 11 30 10 24C9 15 18 7 28 8C31 8 33 9 35 9" fill="none" stroke="#5A3FF0" stroke-width="4.5" stroke-linecap="round"/><path d="M20 29C20 23 26 19 32 21C37 23 38 30 35 34C31 38 21 36 20 29Z" fill="none" stroke="#5A3FF0" stroke-width="3.5"/><circle cx="28.5" cy="28.5" r="3.4" fill="#5A3FF0"/></svg><p class="label">Who else is here</p></div>
+    <h2>Everyone holds one half of it.</h2>
+    <div class="ledger" style="margin-top:48px">
+      <div class="ledger-row"><div class="k"><h3>Interpretability labs</h3><p class="label" style="margin-top:6px">Language models</p></div><p class="vv">Our methods, applied to language models. No single-cell biology, no ontology pipelines, no wet-lab validation.</p></div>
+      <div class="ledger-row"><div class="k"><h3>Recursion, Isomorphic, Insitro, Insilico</h3><p class="label" style="margin-top:6px">Predictions</p></div><p class="vv">Drug developers who consume interpretability rather than sell it. Potential customers and acquirers, not rivals.</p></div>
+      <div class="ledger-row"><div class="k"><h3>Bioptimus, GenBio AI, Xaira, InstaDeep</h3><p class="label" style="margin-top:6px">Model builders</p></div><p class="vv">The people whose models we open. Customers, not competition.</p></div>
+      <div class="ledger-row"><div class="k"><h3 class="v">BiodynAI</h3><p class="label" style="margin-top:6px">Both halves</p></div><p class="vv">Mechanistic interpretability for biological foundation models, and our own model built to be read.</p></div>
+    </div>
+    <p class="lede" style="margin-top:48px;max-width:860px">Crossing in is a build, not a pivot. One side would need single-cell fluency and wet-lab validation, the other a research culture built on reading its own models. Both take years.</p>
+  </div>
+</section>
+
+<!-- 11 · Team -->
+<section id="team" class="alt">
+  <div class="grain"></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M44 9C52 10 58 17 58 26C58 31 55 34 56 39C57 46 51 54 42 55C35 56 31 52 24 54C15 56 7 49 7 40C7 33 11 30 10 24C9 15 18 7 28 8C31 8 33 9 35 9" fill="none" stroke="#5A3FF0" stroke-width="4.5" stroke-linecap="round"/><path d="M20 29C20 23 26 19 32 21C37 23 38 30 35 34C31 38 21 36 20 29Z" fill="none" stroke="#5A3FF0" stroke-width="3.5"/><circle cx="28.5" cy="28.5" r="3.4" fill="#5A3FF0"/></svg><p class="label">Team</p></div>
+    <h2>The team</h2>
+    <div class="ledger" style="margin-top:48px">
+      <div class="ledger-row"><div class="k"><h3>Ihor Kendiukhov</h3><p class="label" style="margin-top:6px">Founder · CEO</p></div><p class="vv">Author of the bio-interpretability papers behind the atlases. <a href="https://scholar.google.com/citations?user=zvQylCUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a> · <a href="https://www.linkedin.com/in/ikendiukhov/" target="_blank" rel="noopener">LinkedIn</a></p></div>
+      <div class="ledger-row"><div class="k"><h3>Logan Riggs Smith</h3><p class="label" style="margin-top:6px">Research lead · Interpretability</p></div><p class="vv">Leads fundamental mechanistic interpretability. <a href="https://scholar.google.com/citations?hl=en&amp;user=s1C56pIAAAAJ" target="_blank" rel="noopener">Scholar</a> · <a href="https://www.linkedin.com/in/logan-smith-abbb10184/" target="_blank" rel="noopener">LinkedIn</a></p></div>
+      <div class="ledger-row"><div class="k"><h3>Hildelith Leyser</h3><p class="label" style="margin-top:6px">Research lead · Biology and biosecurity</p></div><p class="vv">Neuroscientist. Imperial College London (AI CDT) · Cambridge · RIKEN · McGill · Netholabs. Founder, FEAIS. Co-organiser, Biosecurity Night London. Links into ARIA and UK AISI. <a href="https://scholar.google.com/citations?hl=en&amp;user=waa5WtsAAAAJ" target="_blank" rel="noopener">Scholar</a> · <a href="https://uk.linkedin.com/in/hildelith-leyser-382564206" target="_blank" rel="noopener">LinkedIn</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · The ask -->
+<section class="sky" id="ask">
+  <div class="blob" style="right:-6%;top:-10%;width:36vw;height:36vw;background:var(--peach);opacity:.35"></div>
+  <div class="grain"></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M44 9C52 10 58 17 58 26C58 31 55 34 56 39C57 46 51 54 42 55C35 56 31 52 24 54C15 56 7 49 7 40C7 33 11 30 10 24C9 15 18 7 28 8C31 8 33 9 35 9" fill="none" stroke="#FBFAFF" stroke-width="3" stroke-linecap="round"/><path d="M20 29C20 23 26 19 32 21C37 23 38 30 35 34C31 38 21 36 20 29Z" fill="none" stroke="#FBFAFF" stroke-width="2.4"/><circle cx="28.5" cy="28.5" r="3.4" fill="#FBFAFF"/><path d="M40 40C42 36 49 37 50 41C51 45 44 48 41 46C39 45 39 42 40 40Z" fill="none" stroke="#FBFAFF" stroke-width="2.2"/><path d="M42.5 42.5L44.5 40.5L45.5 44L47.5 41L48.5 43" fill="none" stroke="#FBFAFF" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="47" cy="25" r="1.9" fill="#FBFAFF"/><circle cx="15" cy="45" r="1.6" fill="#FBFAFF"/><circle cx="39.5" cy="3.5" r="3" fill="#FFD3C2"/></svg><p class="label">Funding</p></div>
+    <div class="split">
+      <p data-count class="num ask-num">$500K</p>
+      <p class="lede" style="color:var(--white)">We are raising a pre-seed round to fund 18 months: atlases for five models, paid audits, and a first discovery partner.</p>
+    </div>
+    <div class="bar"><div style="flex:350;background:var(--white)"></div><div style="flex:100;background:var(--peach)"></div><div style="flex:50;background:rgba(255,255,255,.3)"></div></div>
+    <div class="alloc">
+      <div style="--f:350"><p class="label">About $350K</p><p class="body">Three full-time salaries</p></div>
+      <div style="--f:100"><p class="label">About $100K</p><p class="body">Operations</p></div>
+      <div style="--f:50"><p class="label">$50K</p><p class="body">Buffer</p></div>
+    </div>
+    <p class="label" style="margin-top:56px">Backed so far by Pivotal Research and Foresight Institute</p>
+    <div style="margin-top:72px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+      <a class="btn solid" href="#contact">Talk to us about investing</a>
+    </div>
+    <p class="lede" style="margin-top:96px;color:var(--white);font-family:var(--fd);font-weight:300;font-size:clamp(28px,3.4vw,48px)">Every biological model will need opening up.</p>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="blob" style="right:-8%;bottom:-20%;width:40vw;height:40vw;background:var(--peach);opacity:.4"></div>
+  <div class="grain"></div>
+  <div class="wrap" style="position:relative">
+    <div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M44 9C52 10 58 17 58 26C58 31 55 34 56 39C57 46 51 54 42 55C35 56 31 52 24 54C15 56 7 49 7 40C7 33 11 30 10 24C9 15 18 7 28 8C31 8 33 9 35 9" fill="none" stroke="#5A3FF0" stroke-width="4.5" stroke-linecap="round"/><path d="M20 29C20 23 26 19 32 21C37 23 38 30 35 34C31 38 21 36 20 29Z" fill="none" stroke="#5A3FF0" stroke-width="3.5"/><circle cx="28.5" cy="28.5" r="3.4" fill="#5A3FF0"/></svg><p class="label">Contact</p></div>
+    <div class="split top">
+      <div>
+        <h2>Get in touch.</h2>
+        <p class="body" style="margin-top:24px">Tell us about the model you want opened up, the question you want answered, or the round. We reply to every message.</p>
+        <p class="body" style="margin-top:24px">Email <a href="mailto:kenduhov.ig@gmail.com">kenduhov.ig@gmail.com</a></p>
+      </div>
+      <div class="ledger routes">
+        <a class="ledger-row" href="https://docs.google.com/forms/d/e/1FAIpQLSdfnxPmdCtrHqDenf0VECp3H0sphOy1uEfQ1UYsbO3NwCVlkQ/viewform?usp=dialog" target="_blank" rel="noopener"><div class="k"><h3>Audits and evaluations</h3></div><p class="vv">For teams building or using biological foundation models</p><span class="go">→</span></a>
+        <a class="ledger-row" href="https://docs.google.com/forms/d/e/1FAIpQLSdfnxPmdCtrHqDenf0VECp3H0sphOy1uEfQ1UYsbO3NwCVlkQ/viewform?usp=dialog" target="_blank" rel="noopener"><div class="k"><h3>Research collaborations</h3></div><p class="vv">Labs, institutes and biosecurity organisations</p><span class="go">→</span></a>
+        <a class="ledger-row" href="https://docs.google.com/forms/d/e/1FAIpQLSdfnxPmdCtrHqDenf0VECp3H0sphOy1uEfQ1UYsbO3NwCVlkQ/viewform?usp=dialog" target="_blank" rel="noopener"><div class="k"><h3>Investors</h3></div><p class="vv">The pre-seed round, the deck and the memo</p><span class="go">→</span></a>
+        <a class="ledger-row" href="https://docs.google.com/forms/d/e/1FAIpQLSedo8RPXfIl5ISE2ar7TDx9Me0vlVwfCHOzZ8NI7BDNiueTsw/viewform?usp=sharing&amp;ouid=108024776730411231677" target="_blank" rel="noopener"><div class="k"><h3>Updates</h3></div><p class="vv">New atlases and papers, a few times a year</p><span class="go">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-brand">
+      <a class="mark" href="#top"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M44 9C52 10 58 17 58 26C58 31 55 34 56 39C57 46 51 54 42 55C35 56 31 52 24 54C15 56 7 49 7 40C7 33 11 30 10 24C9 15 18 7 28 8C31 8 33 9 35 9" fill="none" stroke="#FBFAFF" stroke-width="3" stroke-linecap="round"/><path d="M20 29C20 23 26 19 32 21C37 23 38 30 35 34C31 38 21 36 20 29Z" fill="none" stroke="#FBFAFF" stroke-width="2.4"/><circle cx="28.5" cy="28.5" r="3.4" fill="#FBFAFF"/><path d="M40 40C42 36 49 37 50 41C51 45 44 48 41 46C39 45 39 42 40 40Z" fill="none" stroke="#FBFAFF" stroke-width="2.2"/><path d="M42.5 42.5L44.5 40.5L45.5 44L47.5 41L48.5 43" fill="none" stroke="#FBFAFF" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="47" cy="25" r="1.9" fill="#FBFAFF"/><circle cx="15" cy="45" r="1.6" fill="#FBFAFF"/><circle cx="39.5" cy="3.5" r="3" fill="#FFD3C2"/></svg><span>biodynai</span></a>
+      <p style="margin-top:16px;max-width:300px">Every biological model will need opening up.</p>
+    </div>
+    <div class="foot-cols">
+      <div><p class="label">Explore</p><a href="#found">Findings</a><a href="#built">Atlases</a><a href="#product">What we do</a><a href="#team">Team</a></div>
+      <div><p class="label">Research</p><a href="https://biodynai.com/">Research site</a><a href="https://biodynai.com/evals.html">Evals</a><a href="https://biodynai.com/blog.html">Blog</a><a href="https://biodynai.com/#publications">Papers</a></div>
+      <div><p class="label">Connect</p><a href="https://docs.google.com/forms/d/e/1FAIpQLSdfnxPmdCtrHqDenf0VECp3H0sphOy1uEfQ1UYsbO3NwCVlkQ/viewform?usp=dialog" target="_blank" rel="noopener">Contact form</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSedo8RPXfIl5ISE2ar7TDx9Me0vlVwfCHOzZ8NI7BDNiueTsw/viewform?usp=sharing&amp;ouid=108024776730411231677" target="_blank" rel="noopener">Subscribe</a><a href="https://github.com/orgs/Biodyn-AI/repositories" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+  </div>
+  <div class="wrap foot-base"><span>BiodynAI © 2026</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<a class="totop" id="totop" href="#top" aria-label="Back to top">↑</a>
+
+<script>
+{
+  const head=document.getElementById('site'),burger=document.getElementById('burger'),menu=document.getElementById('menu'),totop=document.getElementById('totop');
+  const onScroll=()=>{const y=window.scrollY;head.classList.toggle('solid',y>40);totop.classList.toggle('show',y>900);};
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  burger.addEventListener('click',()=>{const o=head.classList.toggle('open');burger.setAttribute('aria-expanded',o);});
+  menu.addEventListener('click',e=>{if(e.target.closest('a')){head.classList.remove('open');burger.setAttribute('aria-expanded','false');}});
+  const links=[...menu.querySelectorAll('a[href^="#"]')];
+  const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}},{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)spy.observe(s);});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.documentElement.classList.add('m');
+    const SEL='.eyebrow, h1, h2, .lede, .body, .label, .num, figure, .ledger-row, .milestones>div, .tf, .papers li, .ctas, .alloc>div, .src, .routes>a';
+    const count=el=>{const raw=el.dataset.raw||el.textContent;el.dataset.raw=raw;const m=raw.match(/([\d,]+(?:\.\d+)?)/);if(!m)return;
+      const target=parseFloat(m[1].replace(/,/g,'')),dec=(m[1].split('.')[1]||'').length,comma=m[1].includes(','),t0=performance.now(),dur=1400;
+      const fmt=v=>{let s=v.toFixed(dec);if(comma)s=Number(s).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});return raw.replace(m[1],s);};
+      const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(target*e);if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);};
+    const play=w=>{
+      w.querySelectorAll('[data-count]').forEach(count);
+      w.querySelectorAll('animate[begin="indefinite"]').forEach(a=>{try{a.beginElement()}catch(_){}});
+      const lit=[...w.querySelectorAll('.tfdot')];lit.forEach((c,i)=>setTimeout(()=>{c.setAttribute('fill','#C2412A');c.style.transform='scale(1.25)';setTimeout(()=>c.style.transform='',500);},700+i*450));
+    };
+    document.querySelectorAll('.tfdot').forEach(c=>c.setAttribute('fill','#D6D0EC'));
+    const rv=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('seen');play(e.target);rv.unobserve(e.target);}},{rootMargin:'0px 0px -12% 0px'});
+    document.querySelectorAll('main section:not(.hero) .wrap').forEach(w=>{
+      let i=0;w.querySelectorAll(SEL).forEach(el=>{if(el.parentElement.closest('.r'))return;el.classList.add('r');el.style.setProperty('--d',Math.min(i++,8));});
+      rv.observe(w);});
+    const cell=document.querySelector('.bigcell');
+    window.addEventListener('scroll',()=>{const y=window.scrollY;if(y<1400)cell.style.translate=`0 ${y*-.08}px`;},{passive:true});
+  }
+}
+</script>
+
+</body>
+</html>
