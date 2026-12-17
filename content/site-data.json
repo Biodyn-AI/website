@@ -232,6 +232,51 @@
   "articles": [
     {
       "type": "Journal Article",
+      "title": "External biological validation of foundation-model gene regulatory networks: perturbation bridging, ChIP-Seq binding support, and essential-gene agreement",
+      "summary": "Checks gene regulatory networks inferred from single-cell foundation models against three kinds of experimental evidence: gene perturbations, protein-DNA binding, and gene essentiality. Support is limited, varies by tissue and evaluation method, and differs across evidence sources. The study proposes a standard way to report these checks.",
+      "metaPrimary": "BMC Bioinformatics",
+      "metaTag": "External GRN Validation",
+      "url": "https://link.springer.com/article/10.1186/s12859-026-06764-x",
+      "linkText": "Read in BMC Bioinformatics"
+    },
+    {
+      "type": "Journal Article",
+      "title": "Evaluation protocol choices dominate reported performance in gene regulatory network benchmarks for single-cell foundation models",
+      "summary": "Shows how the gene pairs being scored, the reference network, and the scoring rules can change both reported performance and method rankings. The study recommends documenting those choices and reporting the expected score of a random ranking so readers can interpret benchmark results.",
+      "metaPrimary": "Scientific Reports",
+      "metaTag": "GRN Benchmarking",
+      "url": "https://www.nature.com/articles/s41598-026-81854-7",
+      "linkText": "Read in Scientific Reports"
+    },
+    {
+      "type": "Journal Article",
+      "title": "Cross-tissue transfer of probes and thresholds for gene regulatory network evaluation with scGPT and geneformer",
+      "summary": "Tests whether evaluation probes and thresholds for scGPT and Geneformer transfer between kidney, lung, and immune cells. At 1,000 cells, expression-based measures outperform the model-derived alternatives; transfer losses depend on the candidate gene set, highlighting the need for target-context calibration and checks of attribution quality.",
+      "metaPrimary": "PLOS One",
+      "metaTag": "Cross-Tissue Evaluation",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0352924",
+      "linkText": "Read in PLOS One"
+    },
+    {
+      "type": "Journal Article",
+      "title": "Mechanistic interpretability of a plant genomic foundation model: Data probes, causal interventions, and motif-grounded features",
+      "summary": "Combines tests of information encoded in model representations, causal interventions, and analysis of recurring DNA sequence patterns to examine what a plant genomic foundation model learns and how that information contributes to its computations.",
+      "metaPrimary": "Computational Biology and Chemistry",
+      "metaTag": "Plant Genomic Interpretability",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1476927126005657",
+      "linkText": "Read on ScienceDirect"
+    },
+    {
+      "type": "Journal Article",
+      "title": "Disagreement-informed arbitration for gene regulatory network inference: A score-level meta-classifier and a diagnostic typology of inter-method conflict",
+      "summary": "Learns how to combine ten gene regulatory network inference methods for each candidate connection, improving on simple averaging in single-cell perturbation tests. Shows that reusing target genes across training and evaluation can inflate apparent performance, and diagnoses where disagreements between methods are most informative.",
+      "metaPrimary": "BioSystems",
+      "metaTag": "GRN Method Arbitration",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0303264726002479",
+      "linkText": "Read on ScienceDirect"
+    },
+    {
+      "type": "Journal Article",
       "title": "Ortholog transfer stress test: regulatory edge conservation across species, tissues, and evolutionary distance",
       "summary": "Measures how far gene regulatory edges inferred in one species carry over to another, comparing transcription factor co-expression between human and mouse tissue. Edges transfer strongly within matched organs, but the rate depends sharply on the kind of factor: identity-defining factors carry over reliably, signal-responsive ones do not.",
       "metaPrimary": "PLOS One",
@@ -348,13 +393,13 @@
       "linkText": "Read on ScienceDirect"
     },
     {
-      "type": "arXiv Preprint",
-      "title": "Sparse autoencoders reveal organized biological knowledge but minimal regulatory logic in single-cell foundation models: a comparative atlas of Geneformer and scGPT",
-      "summary": "Comprehensive SAE atlases across Geneformer and scGPT show rich biological organization and modular structure, while CRISPRi validation indicates limited causal regulatory logic encoding.",
-      "metaPrimary": "arXiv:2603.02952",
-      "metaTag": "q-bio.GN cs.LG q-bio.CB",
-      "url": "https://arxiv.org/abs/2603.02952",
-      "linkText": "Read on arXiv"
+      "type": "Journal Article",
+      "title": "Sparse autoencoders reveal organized biological knowledge but minimal regulatory logic in single-cell foundation models",
+      "summary": "Maps features learned by Geneformer and scGPT and finds that many correspond to known biological processes. Perturbation experiments provide limited evidence that these features capture which genes a particular transcription factor regulates. The study shows why the set of genes measured by an experiment matters for interpreting that evidence.",
+      "metaPrimary": "Scientific Reports",
+      "metaTag": "Mechanistic Interpretability",
+      "url": "https://www.nature.com/articles/s41598-026-82660-x",
+      "linkText": "Read in Scientific Reports"
     },
     {
       "type": "Journal Article",

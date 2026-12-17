@@ -1539,6 +1539,7 @@ img.team-avatar {
 
 .team-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 16px;
 }
@@ -1808,10 +1809,10 @@ img.team-avatar {
   }
 }
 
-/* --- Team, two up --- */
+/* --- Team grid --- */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(288px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   max-width: 940px;
   margin: 0 auto;
@@ -1821,11 +1822,19 @@ img.team-avatar {
   align-items: stretch;
 }
 
+@media (min-width: 652px) {
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* The single-card layout centred itself and capped its own width. In a grid
    the track does both. */
 .team-grid .team-card {
   max-width: none;
   margin: 0;
+}
+
+@media (min-width: 769px) {
+  .team-grid .team-card { padding-inline: 24px; }
 }
 
 /* A card with no affiliation line would otherwise sit tighter than one with. */
