@@ -304,12 +304,34 @@
         <h3 class="ev-h3">What others have shown</h3>
         <div class="ev-tracks">
           <div class="ev-track">
-            <h3>Filtering training data does not remove the capability</h3>
+            <h3>Filtering training data held in one test and not another</h3>
             <p>
-              Evo 2 excluded viral sequences from training. Fifty fine-tuning steps,
-              under an hour on one GPU, put the capability back.
+              Evo 2 left eukaryotic viral sequences out of its training data.
+              Fine-tuning brought a held-out species back to normal in 50 steps, and
+              brought mutation-effect prediction up to ESM2's level in 2,000 steps,
+              about 29 H100 hours. On a held-out genus the same 2,000 steps changed
+              nothing.
             </p>
             <p><a href="https://arxiv.org/abs/2510.27629" rel="noopener">Wei et al. 2025 →</a></p>
+          </div>
+          <div class="ev-track">
+            <h3>Filtering can also hold</h3>
+            <p>
+              Models pretrained on filtered data resisted 10,000 steps and 300 million
+              tokens of adversarial fine-tuning. The same models still used dangerous
+              information when it was supplied to them in context.
+            </p>
+            <p><a href="https://arxiv.org/abs/2508.06601" rel="noopener">O'Brien et al. 2025 →</a></p>
+          </div>
+          <div class="ev-track">
+            <h3>Durability numbers move when the attack is repeated</h3>
+            <p>
+              A published defence was re-attacked five times with different random
+              seeds. On some settings the best of those five runs left the model about
+              as harmful as the undefended original, so whether the defence held
+              depended on how many times it was tried.
+            </p>
+            <p><a href="https://arxiv.org/abs/2412.07097" rel="noopener">Qi et al. 2024 →</a></p>
           </div>
           <div class="ev-track">
             <h3>Design tools can route around screening</h3>
