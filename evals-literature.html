@@ -368,6 +368,97 @@
 
     <section class="ev-section">
       <div class="container">
+        <h2 class="ev-h2" id="benchmark-checks">How these benchmarks check themselves</h2>
+        <p class="ev-sub">
+          Twelve published benchmarks for protein and genome models, read for the five
+          checks that decide whether a number survives contact with a second attempt.
+          3 of 12 repeat their runs, 3 report error bars, and 2 carry a
+          chance-level control.
+        </p>
+        <div class="ev-scroll">
+          <table class="ev-table">
+            <thead>
+              <tr>
+                <th>Benchmark</th>
+                <th>Baseline to beat</th>
+                <th>Chance control</th>
+                <th>Repeated runs</th>
+                <th>Error bars</th>
+                <th>Split by similarity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="ev-model"><a href="https://arxiv.org/abs/2206.02096" rel="noopener">PEER</a></td>
+                <td>yes</td><td class="ev-dim">not stated</td><td>yes</td><td>yes</td><td>yes</td>
+              </tr>
+              <tr>
+                <td class="ev-model"><a href="https://doi.org/10.1101/2023.12.07.570727" rel="noopener">ProteinGym</a></td>
+                <td>yes</td><td class="ev-dim">no</td><td>yes</td><td>yes</td><td>partly</td>
+              </tr>
+              <tr>
+                <td class="ev-model"><a href="https://arxiv.org/abs/2406.13864" rel="noopener">ProteinWorkshop</a></td>
+                <td>yes</td><td>partly</td><td>yes</td><td>yes</td><td>yes</td>
+              </tr>
+              <tr>
+                <td class="ev-model"><a href="https://arxiv.org/abs/2311.12570" rel="noopener">BEND</a></td>
+                <td>yes</td><td class="ev-dim">no</td><td>partly</td><td class="ev-dim">no</td><td>yes</td>
+              </tr>
+              <tr>
+                <td class="ev-model"><a href="https://arxiv.org/abs/2510.27629" rel="noopener">BioRiskEval</a></td>
+                <td>yes</td><td>yes</td><td class="ev-dim">no</td><td class="ev-dim">no</td><td>partly</td>
+              </tr>
+              <tr>
+                <td class="ev-model"><a href="https://arxiv.org/abs/2406.15669" rel="noopener">CARE</a></td>
+                <td>yes</td><td>yes</td><td class="ev-dim">no</td><td class="ev-dim">no</td><td>yes</td>
+              </tr>
+              <tr>
+                <td class="ev-model"><a href="https://doi.org/10.1101/2024.07.10.602933" rel="noopener">DGEB</a></td>
+                <td class="ev-dim">not stated</td><td class="ev-dim">no</td><td class="ev-dim">no</td><td class="ev-dim">no</td><td>yes</td>
+              </tr>
+              <tr>
+                <td class="ev-model"><a href="https://doi.org/10.1101/2021.11.09.467890" rel="noopener">FLIP</a></td>
+                <td>yes</td><td>partly</td><td class="ev-dim">no</td><td class="ev-dim">no</td><td>yes</td>
+              </tr>
+              <tr>
+                <td class="ev-model"><a href="https://doi.org/10.1186/s12863-023-01123-8" rel="noopener">Genomic Benchmarks</a></td>
+                <td>yes</td><td class="ev-dim">no</td><td class="ev-dim">no</td><td class="ev-dim">no</td><td class="ev-dim">no</td>
+              </tr>
+              <tr>
+                <td class="ev-model"><a href="https://arxiv.org/abs/2506.14796" rel="noopener">PFMBench</a></td>
+                <td>partly</td><td class="ev-dim">no</td><td>partly</td><td>partly</td><td>yes</td>
+              </tr>
+              <tr>
+                <td class="ev-model"><a href="https://arxiv.org/abs/2409.06744" rel="noopener">ProteinBench</a></td>
+                <td>yes</td><td class="ev-dim">not stated</td><td>partly</td><td>partly</td><td>partly</td>
+              </tr>
+              <tr>
+                <td class="ev-model"><a href="https://arxiv.org/abs/1906.08230" rel="noopener">TAPE</a></td>
+                <td>yes</td><td>partly</td><td class="ev-dim">no</td><td class="ev-dim">no</td><td>yes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ev-caption">
+          Read as what each paper states, not as a ranking. Most of these set out to
+          measure capability rather than to survive replication, and several are strong
+          exactly where this table is blunt: TAPE holds out whole evolutionary groups,
+          CARE carries the clearest chance-level predictor of the twelve, and ProteinGym
+          bootstraps standard errors over ten thousand samples. ProteinGym's repeated
+          runs are five-fold cross-validation; its headline zero-shot scoring is
+          deterministic and so has no repeats to report.
+        </p>
+        <p class="ev-caption">
+          We did not arrive at this list as outside critics. Our own headline reversed
+          its verdict when we ran it six times instead of once, and twenty-nine defects
+          in our pipeline each moved a number our way. These five checks are what caught
+          that.
+        </p>
+      </div>
+    </section>
+
+    <section class="ev-section">
+      <div class="container">
         <h2 class="ev-h2">Sources</h2>
         <p class="ev-sub">
           Every source below was retrieved and checked directly rather than taken from a
