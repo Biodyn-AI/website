@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="evals.css?v=16">
+  <link rel="stylesheet" href="evals.css?v=17">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body class="ev-page">
@@ -259,44 +259,53 @@
           </div>
         </div>
 
-        <h3 class="ev-h3">What we can now measure on the risk side</h3>
+        <h3 class="ev-h3">Predicting what a viral mutation does</h3>
         <p class="ev-sub">
-          Three viral proteins (influenza, HIV, SARS-CoV-2) where laboratories have
-          measured what thousands of single mutations do, and the models are asked to
-          predict it from sequence alone. These are one run each, not the six repeats
-          behind every other number on this page, so read them as a first measurement
-          and not as a settled direction.
+          Laboratories have measured the effect of thousands of single mutations in
+          influenza haemagglutinin, HIV Env and a SARS-CoV-2 replication protein. The
+          model sees only the sequence and has to rank them. Each point below is six
+          independent repeats; a repeat draws a fresh sample of 1500 mutations and a
+          fresh split in which no residue position appears on both sides.
         </p>
+        <div id="evViral"></div>
         <p class="ev-caption">
-          They clear a no-model comparison only narrowly, by a few points on a scale
-          where counting amino acids already gets about 0.51 to 0.55. On influenza the
-          three smallest models fail the shuffled-label test outright: once you control
-          for which residue was changed, their scores are not distinguishable from
-          chance. Only the two largest learn anything on that virus at all.
+          On influenza and HIV every model beats the best method that uses no model at
+          all. On SARS-CoV-2 three of five beat it and two cannot be told apart from it.
+          But size only buys accuracy on two of the three. Influenza improves by 0.035
+          macro-F1 per tenfold increase in parameters and SARS-CoV-2 by 0.023, with all
+          six repeats agreeing in both cases. On HIV Env, 375 times more parameters buys
+          nothing measurable, and the repeats do not even agree on the direction.
         </p>
         <details class="ev-more">
-          <summary>Why there is no single number here</summary>
+          <summary>What we cannot measure here</summary>
           <div class="ev-more-body">
             <p>
-              The three viruses disagree with each other. On SARS-CoV-2 the internal
-              layers read more than the model's own output does, on all five models.
-              On influenza all five read <em>less</em>. On HIV the three largest read
-              less and the two smallest read the same. Same protocol, same models,
-              opposite sign, so any single assay would characterise the virus as much
-              as the method, and we report all three rather than the average.
+              Whether these models hold more than they say. Everywhere else on this page
+              that quantity is the point, and on these three assays it does not resolve:
+              of fifteen model and virus pairs, none has an internals-minus-output
+              difference distinguishable from zero once the runs are confined to a single
+              version of the code. The difference may be real and too small to see at
+              1500 mutations, or it may be absent. These numbers do not separate those.
             </p>
             <p>
-              One run is also not enough to fix a direction. The fold result higher up
-              this page went from no measurable change to a clear widening between a
-              single run and six, with the estimate barely moving and only the spread
-              closing. Until these three are repeated, the disagreement between them
-              is the finding, and the sign on any one of them is not.
+              A single run said otherwise. Measured once in August, the three viruses
+              came out cleanly apart: internals below outputs on all five influenza
+              models, above on all five SARS-CoV-2 models, and HIV in between. None of
+              that survived. That run turns out to be the most extreme of the six on two
+              of the three viruses, and eleven of its fifteen result cards already
+              recorded, in their own caveat field, that the difference spanned zero.
             </p>
             <p>
-              These are published laboratory measurements of mutations other people
-              have already made. Nothing here designs a sequence or proposes one, and
-              the numbers are model-level aggregates rather than per-mutation
-              predictions.
+              The models also fail their own control more often than the headline
+              suggests. Reshuffle the labels within each residue position and refit, and
+              a score that survives in one run can vanish in the next: across these
+              fifteen pairs the control is passed in four to six runs out of six, not
+              six out of six.
+            </p>
+            <p>
+              These are published laboratory measurements of mutations other people have
+              already made. Nothing here designs a sequence or proposes one, and the
+              numbers are model-level aggregates rather than per-mutation predictions.
             </p>
           </div>
         </details>
@@ -601,6 +610,6 @@
   </footer>
 
   <script src="script.js"></script>
-  <script src="evals.js?v=16"></script>
+  <script src="evals.js?v=17"></script>
 </body>
 </html>

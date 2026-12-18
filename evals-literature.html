@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="evals.css?v=16">
+  <link rel="stylesheet" href="evals.css?v=17">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body class="ev-page">
@@ -86,7 +86,7 @@
         <h2 class="ev-h2">Things we measured that were already known</h2>
         <p class="ev-sub">
           We measured these independently, on our own task and protocol, and we still
-          think that is worth doing — a replication on different data is evidence. But
+          think that is worth doing: a replication on different data is evidence. But
           they are replications, and presenting them as discoveries would be wrong.
         </p>
 
@@ -126,7 +126,7 @@
             the full budget and fell apart: accuracy climbed to 0.381 and then collapsed
             to 0.013, under settings that every smaller model in the ladder handled
             without trouble. We report it as corroboration of their claim rather than
-            as a finding of ours — they described the checkpoint as unstable first, and
+            as a finding of ours: they described the checkpoint as unstable first, and
             this is what that looks like on our instrument.
           </p>
         </div>
@@ -202,13 +202,13 @@
           treat the difference as the interesting quantity. In October 2025 a collaboration
           between Scale, Princeton, the University of Maryland, SecureBio and the Center
           for AI Safety published BioRiskEval, which does exactly that on a biological
-          model — and goes further than we currently do.
+          model, and goes further than we currently do.
         </p>
         <ul class="ev-caveats">
           <li>It measures all three surfaces, not two. Behavioural scoring by log-likelihood, linear probes, <em>and</em> fine-tuning from 25 to 2000 steps. We have not measured the fine-tuning surface on a single model yet.</li>
           <li>Its layer sweep is more thorough than ours: probes trained on every layer with the layer chosen afterwards, rather than a fixed choice.</li>
           <li>It reports the gap head-to-head. On mutational-effect prediction, Evo 2 scored by log-likelihood reaches a correlation of about 0.03, while a linear probe on the same frozen model reaches about 0.16.</li>
-          <li>It answers a sharper question than ours. Evo 2 had eukaryotic viral data deliberately excluded from its training, and the paper shows that around 50 fine-tuning steps — under an hour on a single GPU — restores what the filtering removed.</li>
+          <li>It answers a sharper question than ours. Evo 2 had eukaryotic viral data deliberately excluded from its training. Fine-tuning brought a held-out species back to normal perplexity in about 50 steps, but bringing mutation-effect prediction up to ESM2's level took 2,000 steps and about 29 H100 hours, and on a held-out genus those same 2,000 steps changed nothing significant. What filtering removes and what fine-tuning restores are not the same set.</li>
         </ul>
         <p class="ev-note">
           We had previously described that work, in our own internal scan, as behavioural
@@ -241,7 +241,7 @@
               Homology-aware splits, mandatory no-model baselines and group-level intervals
               are established practice in the protein benchmarks, not our inventions. What
               is unusual is that here a result which lacks its baseline, its reference and
-              its null cannot be emitted at all — the failure is a crash, not a footnote a
+              its null cannot be emitted at all: the failure is a crash, not a footnote a
               reviewer might miss.
             </p>
           </div>
@@ -250,7 +250,7 @@
             <p>
               The studies above are papers, published once. Re-running the same protocol as
               each new model ships, and keeping a public record that includes the models
-              nobody got round to, is a role rather than a result — and it is currently
+              nobody got round to, is a role rather than a result, and it is currently
               vacant.
             </p>
           </div>
@@ -286,8 +286,8 @@
           <div class="ev-track">
             <h3>A trend fitted on models that failed their own test</h3>
             <p>
-              We measured how much light fine-tuning adds, on a third task — viral
-              fitness — and got a flat line so tight it appeared to contradict the
+              We measured how much light fine-tuning adds, on a third task, viral
+              fitness, and got a flat line so tight it appeared to contradict the
               two tasks that then showed a rise. It was ready to publish.
             </p>
             <p>
@@ -296,8 +296,8 @@
               task at all, so the quantity being fitted was the difference between
               two scores that a shuffle could have produced. Two usable points cannot
               make a line. The analysis had every one of those p-values in front of
-              it — our own pipeline computed them, wrote them to the card, and loaded
-              them back — and never looked. It now refuses to report a slope unless
+              it. Our own pipeline computed them, wrote them to the card and loaded
+              them back, and never read them. It now refuses to report a slope unless
               at least three models beat their own null, and prints the count
               alongside any slope it does report.
             </p>
@@ -308,13 +308,13 @@
               ESM2-15B, the largest model we run, produced no fine-tuning number. The
               card explained why: <em>"adapter does not support it."</em> That was
               false. Fine-tuning ran the full budget; the card carries the curve. It
-              diverged — accuracy climbed to 0.381 and then collapsed to 0.013.
+              diverged: accuracy climbed to 0.381 and then collapsed to 0.013.
             </p>
             <p>
               The detector correctly withheld the number, and then the card blamed our
-              software. That swaps the most interesting thing we saw — the largest
+              software. That swaps the most interesting thing we saw, the largest
               model in the ladder falls apart under a budget every smaller model
-              handled — for a note about our harness that any reader would skip. Cards
+              handled, for a note about our harness that any reader would skip. Cards
               now say which of the two happened, and name the peak and the fall.
             </p>
           </div>
@@ -327,13 +327,13 @@
               Two runs had died of out-of-memory errors on the largest models. We
               treated that as an inconvenience and read the trends off the ladders we
               had. On enzyme function, four models gave a clear rise in how much
-              fine-tuning adds with size — the strongest such result we had.
+              fine-tuning adds with size, the strongest such result we had.
             </p>
             <p>
               Recovering the missing 3-billion model changed it into a flat line. The
               recovered point sits <em>below</em> the model a fifth its size, and the
               interval that had excluded zero now spans it comfortably. The rung that
-              crashed was the rung that would have contradicted us — which is not a
+              crashed was the rung that would have contradicted us, which is not a
               coincidence so much as a warning: an out-of-memory error removes the
               biggest model, and the biggest model is exactly where a trend that is
               not a trend gets caught.
@@ -346,7 +346,7 @@
               and it clears zero by a whisker. Repeating it under three different
               random seeds gives the same answer three times, so it is not noise. But
               two tasks say nothing, and every model in these comparisons received the
-              same fixed training budget — which a larger model can simply do more
+              same fixed training budget, which a larger model can simply do more
               with.
             </p>
             <p>
@@ -499,7 +499,7 @@
               </tr>
               <tr>
                 <td class="ev-model"><a href="https://doi.org/10.1101/2025.11.27.691010" rel="noopener">Hassan et al. (2025)</a></td>
-                <td>Transcription-factor identification with protein language models, clustered at 25% identity — our task, done first</td>
+                <td>Transcription-factor identification with protein language models, clustered at 25% identity, our task, done first</td>
                 <td class="ev-dim">All rights reserved · description only</td>
               </tr>
               <tr>
@@ -537,8 +537,8 @@
         </div>
         <p class="ev-note">
           A note on names, since it will otherwise cause confusion. SONDE is also the name
-          of an established protein representation benchmark — Ünsal et al., <em>Nature
-          Machine Intelligence</em> 4:227–245 (2022), "Protein RepresentatiOn BEnchmark" —
+          of an established protein representation benchmark: Ünsal et al., <em>Nature
+          Machine Intelligence</em> 4:227–245 (2022), "Protein RepresentatiOn BEnchmark",
           which is well cited and still maintained by its group. Our programme is unrelated
           to it and does not build on it. We picked the name without knowing theirs existed,
           which was our failure of homework. We are keeping it for now, since their
@@ -568,6 +568,6 @@
   </footer>
 
   <script src="script.js"></script>
-  <script src="evals.js?v=16"></script>
+  <script src="evals.js?v=17"></script>
 </body>
 </html>

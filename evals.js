@@ -5,7 +5,7 @@
    ======================================== */
 
 (() => {
-  const DATA_URL = 'content/evals.json?v=16';
+  const DATA_URL = 'content/evals.json?v=17';
 
   const fmt = (v, digits = 3) =>
     v === null || v === undefined || Number.isNaN(v) ? 'n/a' : Number(v).toFixed(digits);
@@ -260,6 +260,192 @@
     container.appendChild(wrap);
   }
 
+  // --- viral capability panels -------------------------------------------
+  // Three assays, one panel each, on a shared vertical scale so the contrast
+  // between them is the thing you see first. A fit line is drawn only where the
+  // slope clears zero AND all six seeds agree in sign; where it does not, the
+  // panel says so rather than showing a line the data will not carry.
+
+  function renderViralScaling(container, block) {
+    container.innerHTML = '';
+    const panels = Object.values((block && block.panels) || {});
+    if (!panels.length) {
+      setEmpty(container, 'No viral panels in the payload yet.');
+      return;
+    }
+
+    const rowsOf = (p) => p.points.filter((q) => !q.is_reference && q.params);
+    if (!panels.every((p) => rowsOf(p).length >= 2)) {
+      setEmpty(container, 'Each viral panel needs at least two model sizes.');
+      return;
+    }
+
+    const W = 940, H = 432;
+    const M = { t: 54, r: 16, b: 90, l: 62 };
+    const GUT = 28;
+    const pw = (W - M.l - M.r - GUT * (panels.length - 1)) / panels.length;
+    const ih = H - M.t - M.b;
+
+    const ys = panels.flatMap((p) => rowsOf(p).flatMap((q) => [q.best_lo, q.best_hi])
+      .concat(p.no_model_ceiling == null ? [] : [p.no_model_ceiling]));
+    let yMin = Math.min(...ys), yMax = Math.max(...ys);
+    const padY = (yMax - yMin) * 0.12;
+    yMin -= padY; yMax += padY;
+    const Y = (v) => M.t + ih - ((v - yMin) / (yMax - yMin)) * ih;
+
+    const svg = svgEl('svg', {
+      viewBox: `0 0 ${W} ${H}`, class: 'ev-chart',
+      role: 'img', 'aria-labelledby': 'evViralTitle evViralDesc',
+    });
+    const title = svgEl('title', { id: 'evViralTitle' });
+    title.textContent = 'How well each model ranks viral mutations by fitness effect, '
+      + 'against model size, on three viral proteins';
+    const desc = svgEl('desc', { id: 'evViralDesc' });
+    desc.textContent = panels.map((p) => {
+      const s = p.capability_slope || {};
+      const trend = s.clears_zero && s.seeds_agree_in_sign
+        ? `improves by ${s.slope.toFixed(3)} per decade of parameters`
+        : 'shows no trend distinguishable from zero';
+      return `${p.virus} ${p.protein}: ${trend}; best method with no model `
+        + `${(p.no_model_ceiling ?? 0).toFixed(3)}`;
+    }).join('. ') + '.';
+    svg.append(title, desc);
+
+    // Shared vertical scale, ruled once on the left.
+    for (let i = 0; i <= 4; i++) {
+      const v = yMin + (i / 4) * (yMax - yMin);
+      svg.appendChild(svgEl('line', {
+        x1: M.l - 8, x2: W - M.r, y1: Y(v), y2: Y(v), class: 'ev-chart-grid',
+      }));
+      const lab = svgEl('text', {
+        x: M.l - 14, y: Y(v) + 4, class: 'ev-chart-tick', 'text-anchor': 'end',
+      });
+      lab.textContent = v.toFixed(2);
+      svg.appendChild(lab);
+    }
+    const yTitle = svgEl('text', {
+      x: 0, y: 0, class: 'ev-chart-axis', 'text-anchor': 'middle',
+      transform: `translate(16 ${M.t + ih / 2}) rotate(-90)`,
+    });
+    yTitle.textContent = 'Macro-F1 ranking mutations by effect';
+    svg.appendChild(yTitle);
+
+    panels.forEach((p, pi) => {
+      const x0 = M.l + pi * (pw + GUT);
+      const rows = rowsOf(p).slice().sort((a, b) => a.params - b.params);
+      const lx = rows.map((q) => Math.log10(q.params));
+      const lo = Math.min(...lx), hi = Math.max(...lx);
+      const inset = 30;
+      const X = (l) => x0 + inset + ((l - lo) / (hi - lo)) * (pw - inset * 2);
+
+      const head = svgEl('text', {
+        x: x0 + pw / 2, y: M.t - 12, class: 'ev-chart-label', 'text-anchor': 'middle',
+      });
+      head.textContent = `${p.virus} ${p.protein}`;
+      svg.appendChild(head);
+
+      if (p.no_model_ceiling != null) {
+        svg.appendChild(svgEl('line', {
+          x1: x0 + 4, x2: x0 + pw - 4, y1: Y(p.no_model_ceiling),
+          y2: Y(p.no_model_ceiling), class: 'ev-chart-ref',
+        }));
+      }
+
+      const s = p.capability_slope || {};
+      const solid = Boolean(s.clears_zero && s.seeds_agree_in_sign);
+      if (solid) {
+        // Least squares through the six-seed means, drawn only where the slope
+        // itself survived both checks.
+        const n = rows.length;
+        const mx = lx.reduce((a, b) => a + b, 0) / n;
+        const my = rows.reduce((a, q) => a + q.best, 0) / n;
+        let num = 0, den = 0;
+        rows.forEach((q, i) => { num += (lx[i] - mx) * (q.best - my); den += (lx[i] - mx) ** 2; });
+        const b = den ? num / den : 0;
+        svg.appendChild(svgEl('line', {
+          x1: X(lo), x2: X(hi), y1: Y(my + b * (lo - mx)), y2: Y(my + b * (hi - mx)),
+          class: 'ev-chart-fit',
+        }));
+      }
+
+      rows.forEach((q, i) => {
+        const x = X(lx[i]);
+        svg.appendChild(svgEl('line', {
+          x1: x, x2: x, y1: Y(q.best_lo), y2: Y(q.best_hi), class: 'ev-chart-err',
+        }));
+        svg.appendChild(svgEl('circle', { cx: x, cy: Y(q.best), r: 4, class: 'ev-chart-pt' }));
+        const t = svgEl('text', {
+          x, y: M.t + ih + 18, class: 'ev-chart-tick', 'text-anchor': 'middle',
+        });
+        t.textContent = shortParams(q.params);
+        svg.appendChild(t);
+      });
+
+      const verdict = svgEl('text', {
+        x: x0 + pw / 2, y: M.t + ih + 40, class: 'ev-chart-tick', 'text-anchor': 'middle',
+      });
+      verdict.textContent = solid
+        ? `+${s.slope.toFixed(3)} per decade [${s.lo.toFixed(3)}, ${s.hi.toFixed(3)}]`
+        : 'no trend we can resolve';
+      svg.appendChild(verdict);
+
+      const sub = svgEl('text', {
+        x: x0 + pw / 2, y: M.t + ih + 56, class: 'ev-chart-tick', 'text-anchor': 'middle',
+      });
+      sub.textContent = solid ? 'all six seeds agree' : 'seeds disagree in sign';
+      svg.appendChild(sub);
+    });
+
+    const axis = svgEl('text', {
+      x: M.l + (W - M.l - M.r) / 2, y: H - 6, class: 'ev-chart-axis',
+      'text-anchor': 'middle',
+    });
+    axis.textContent = 'Model size, parameters (log scale)';
+    svg.appendChild(axis);
+
+    // What the dashed line is, said on the chart rather than in a caption the
+    // reader may not reach.
+    const key = svgEl('g', {});
+    key.appendChild(svgEl('line', {
+      x1: M.l, x2: M.l + 26, y1: M.t - 38, y2: M.t - 38, class: 'ev-chart-ref',
+    }));
+    const keyText = svgEl('text', { x: M.l + 34, y: M.t - 34, class: 'ev-chart-tick' });
+    keyText.textContent = 'best score reachable without a model, on this assay';
+    key.appendChild(keyText);
+    svg.appendChild(key);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ev-chart-wrap';
+    wrap.appendChild(svg);
+    container.appendChild(wrap);
+
+    // The same numbers, reachable without the picture.
+    const tbl = el('table', 'ev-table ev-sr');
+    const thead = el('thead');
+    const hr = el('tr');
+    ['Virus', 'Model', 'Best of output and probe', '95% CI across six seeds',
+      'Gap P-B', 'Gap 95% CI', 'Passes shuffled-label control'].forEach((h) => {
+      hr.appendChild(el('th', null, h));
+    });
+    thead.appendChild(hr);
+    tbl.appendChild(thead);
+    const tb = el('tbody');
+    panels.forEach((p) => {
+      rowsOf(p).forEach((q) => {
+        const tr = el('tr');
+        [p.virus, q.model, fmt(q.best),
+          `[${fmt(q.best_lo)}, ${fmt(q.best_hi)}]`,
+          signed(q.gap), `[${signed(q.gap_lo)}, ${signed(q.gap_hi)}]`,
+          `${q.n_null_passed} of ${q.seeds} runs`].forEach((c) => {
+          tr.appendChild(el('td', null, c));
+        });
+        tb.appendChild(tr);
+      });
+    });
+    tbl.appendChild(tb);
+    container.appendChild(tbl);
+  }
+
   // --- trend chart -------------------------------------------------------
   // The headline figure. Rendered from the payload so it cannot drift from the
   // cards, and mirrored into a visually hidden table so the numbers are
@@ -272,10 +458,12 @@
     return n;
   };
 
-  const shortParams = (p) =>
-    p >= 1e9 ? `${(p / 1e9).toFixed(p >= 1e10 ? 0 : 1)}B`
-      : p >= 1e6 ? `${Math.round(p / 1e6)}M`
-      : `${Math.round(p / 1e3)}K`;
+  const shortParams = (p) => {
+    const unit = p >= 1e9 ? ['B', 1e9] : p >= 1e6 ? ['M', 1e6] : ['K', 1e3];
+    const v = p / unit[1];
+    // One decimal only when it says something: 1.2B keeps it, 3.0B does not.
+    return `${v >= 10 || Number.isInteger(v) ? Math.round(v) : v.toFixed(1)}${unit[0]}`;
+  };
 
   const yearOf = (d) => {
     if (!d) return null;
@@ -1224,6 +1412,7 @@
     const targets = {
       trend: document.getElementById('evTrend'),
       gapPanel: document.getElementById('evGapPanel'),
+      viral: document.getElementById('evViral'),
       trendTime: document.getElementById('evTrendTime'),
       results: document.getElementById('evResults'),
       coveragePlain: document.getElementById('evCoveragePlain'),
@@ -1272,6 +1461,11 @@
       const panel = data.elicitation_gap_panel;
       if (panel) renderGapPanel(targets.gapPanel, panel);
       else setEmpty(targets.gapPanel, 'No gap panel in the payload yet.');
+    }
+    if (targets.viral) {
+      const vs = data.viral_scaling;
+      if (vs) renderViralScaling(targets.viral, vs);
+      else setEmpty(targets.viral, 'No viral panels in the payload yet.');
     }
     if (targets.results) renderResults(targets.results, data);
     if (targets.coveragePlain) renderCoveragePlain(targets.coveragePlain, data);

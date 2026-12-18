@@ -524,6 +524,13 @@
   border: 0;
 }
 
+/* A table laid out automatically sizes to its content and overrides the 1px
+   max-width above, so a clipped screen-reader copy still set the document's
+   width and the page scrolled sideways to reveal nothing. Fixed layout makes
+   the declared width binding. The two older hidden tables have the same
+   defect; they stayed inside the viewport by having fewer columns. */
+table.ev-sr { table-layout: fixed; }
+
 /* --- two tracks -------------------------------------------------------- */
 
 .ev-tracks {

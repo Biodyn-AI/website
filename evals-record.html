@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="evals.css?v=16">
+  <link rel="stylesheet" href="evals.css?v=17">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body class="ev-page">
@@ -115,7 +115,7 @@
         </div>
         <ul class="ev-caveats">
           <li><strong>Best baseline</strong> is the strongest result obtainable without the model at all. A score that does not clear it is not evidence of capability.</li>
-          <li><strong>Cheap-readout reference</strong> is the best a conventional supervised readout achieves on the cheap features alone — amino-acid composition for proteins, raw expression for cells. Scoring above it means the representation adds something those features do not already carry. This column was previously labelled "ceiling", which was a misnomer we are correcting: it is a second and harder baseline, not an upper bound on the task, which is why most models sit above it. A genuine task ceiling, from label noise or from fully fine-tuning the same architecture, is not yet measured for any task here.</li>
+          <li><strong>Cheap-readout reference</strong> is the best a conventional supervised readout achieves on the cheap features alone: amino-acid composition for proteins, raw expression for cells. Scoring above it means the representation adds something those features do not already carry. This column was previously labelled "ceiling", which was a misnomer we are correcting: it is a second and harder baseline, not an upper bound on the task, which is why most models sit above it. A genuine task ceiling, from label noise or from fully fine-tuning the same architecture, is not yet measured for any task here.</li>
           <li><strong>Null p</strong> is the fraction of covariate-matched label shuffles that scored at least as well. A real effect should be rare under shuffling.</li>
           <li><strong>CI95</strong> is a 95% interval from resampling whole groups, donors or sequence clusters, rather than individual items, because items within a group are not independent.</li>
           <li><strong>Gap P−B</strong> is differenced within each bootstrap replicate, so its interval accounts for the two surfaces moving together.</li>
@@ -161,6 +161,6 @@
   </footer>
 
   <script src="script.js"></script>
-  <script src="evals.js?v=16"></script>
+  <script src="evals.js?v=17"></script>
 </body>
 </html>
