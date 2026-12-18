@@ -531,6 +531,20 @@
    defect; they stayed inside the viewport by having fewer columns. */
 table.ev-sr { table-layout: fixed; }
 
+/* Release surface. A measured model is filled and larger; an unmeasured one is
+   a small hollow ring, so the eye reads the ratio before it reads any dot. */
+.ev-surf-done {
+  fill: var(--accent-cyan);
+  stroke: var(--bg-primary);
+  stroke-width: 1.5;
+}
+
+.ev-surf-open {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+}
+
 /* --- two tracks -------------------------------------------------------- */
 
 .ev-tracks {

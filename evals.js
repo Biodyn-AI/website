@@ -5,7 +5,7 @@
    ======================================== */
 
 (() => {
-  const DATA_URL = 'content/evals.json?v=17';
+  const DATA_URL = 'content/evals.json?v=18';
 
   const fmt = (v, digits = 3) =>
     v === null || v === undefined || Number.isNaN(v) ? 'n/a' : Number(v).toFixed(digits);
@@ -446,6 +446,144 @@
     container.appendChild(tbl);
   }
 
+  // --- release surface ----------------------------------------------------
+  // One dot per released model, three rows for three modalities, filled where
+  // this programme has a result for it. The chart is about the ratio of filled
+  // to hollow, so it is drawn as dots on a date axis rather than as counts per
+  // year: the compile is known to be thin for the most recent year, and
+  // undercounting there removes hollow dots, which understates the gap rather
+  // than inventing one.
+
+  function renderReleaseSurface(container, block) {
+    container.innerHTML = '';
+    const rows = (block && block.models) || [];
+    const dated = rows.filter((r) => r.weights_date);
+    if (dated.length < 2) {
+      setEmpty(container, 'No dated releases in the payload yet.');
+      return;
+    }
+
+    const MODS = [
+      ['protein', 'Protein'],
+      ['dna', 'Genome'],
+      ['single-cell', 'Single cell'],
+    ].filter(([m]) => rows.some((r) => r.modality === m));
+
+    const t = (d) => {
+      const [y, mo] = d.split('-').map(Number);
+      return y + (mo - 0.5) / 12;
+    };
+    const xs = dated.map((r) => t(r.weights_date));
+    const x0 = Math.floor(Math.min(...xs)), x1 = Math.ceil(Math.max(...xs));
+
+    const W = 940, H = 96 + MODS.length * 86;
+    const M = { t: 54, r: 20, b: 60, l: 158 };
+    const iw = W - M.l - M.r;
+    const X = (v) => M.l + ((v - x0) / (x1 - x0)) * iw;
+    const bandH = (H - M.t - M.b) / MODS.length;
+
+    const svg = svgEl('svg', {
+      viewBox: `0 0 ${W} ${H}`, class: 'ev-chart',
+      role: 'img', 'aria-labelledby': 'evSurfTitle evSurfDesc',
+    });
+    const title = svgEl('title', { id: 'evSurfTitle' });
+    title.textContent = 'Every biological model we could find with public weights, '
+      + 'and the few that have been measured here';
+    const desc = svgEl('desc', { id: 'evSurfDesc' });
+    desc.textContent = MODS.map(([m, label]) => {
+      const all = rows.filter((r) => r.modality === m);
+      const ev = all.filter((r) => r.evaluated_here);
+      return `${label}: ${ev.length} of ${all.length} measured here`;
+    }).join('. ') + '.';
+    svg.append(title, desc);
+
+    for (let y = x0; y <= x1; y++) {
+      svg.appendChild(svgEl('line', {
+        x1: X(y), x2: X(y), y1: M.t - 10, y2: H - M.b + 6, class: 'ev-chart-grid',
+      }));
+      const lab = svgEl('text', {
+        x: X(y), y: H - M.b + 24, class: 'ev-chart-tick', 'text-anchor': 'middle',
+      });
+      lab.textContent = String(y);
+      svg.appendChild(lab);
+    }
+
+    MODS.forEach(([mod, label], i) => {
+      const all = rows.filter((r) => r.modality === mod);
+      const mine = all.filter((r) => r.evaluated_here);
+      const yMid = M.t + bandH * (i + 0.5);
+
+      const name = svgEl('text', {
+        x: M.l - 18, y: yMid - 4, class: 'ev-chart-label', 'text-anchor': 'end',
+      });
+      name.textContent = label;
+      svg.appendChild(name);
+      const count = svgEl('text', {
+        x: M.l - 18, y: yMid + 13, class: 'ev-chart-tick', 'text-anchor': 'end',
+      });
+      count.textContent = `${mine.length} of ${all.length} measured`;
+      svg.appendChild(count);
+
+      // Spread models that share a month so none hides another.
+      const byX = new Map();
+      all.filter((r) => r.weights_date)
+        .sort((a, b) => a.weights_date.localeCompare(b.weights_date))
+        .forEach((r) => {
+          const x = Math.round(X(t(r.weights_date)));
+          const n = byX.get(x) || 0;
+          byX.set(x, n + 1);
+          const dy = (n % 2 ? 1 : -1) * Math.ceil(n / 2) * 11;
+          const dot = svgEl('circle', {
+            cx: x, cy: yMid + dy, r: r.evaluated_here ? 5 : 3.5,
+            class: r.evaluated_here ? 'ev-surf-done' : 'ev-surf-open',
+          });
+          const tip = svgEl('title');
+          tip.textContent = `${r.name}, ${r.weights_date}`
+            + (r.evaluated_here ? ', measured here' : ', not measured here');
+          dot.appendChild(tip);
+          svg.appendChild(dot);
+        });
+    });
+
+    const key = svgEl('g', {});
+    const item = (x, cls, text, r) => {
+      key.appendChild(svgEl('circle', { cx: x, cy: M.t - 32, r, class: cls }));
+      const tx = svgEl('text', { x: x + 13, y: M.t - 28, class: 'ev-chart-tick' });
+      tx.textContent = text;
+      key.appendChild(tx);
+    };
+    item(M.l, 'ev-surf-done', 'measured here', 5);
+    item(M.l + 170, 'ev-surf-open', 'released, not measured by anyone independent', 3.5);
+    svg.appendChild(key);
+
+    const axis = svgEl('text', {
+      x: M.l + iw / 2, y: H - 14, class: 'ev-chart-axis', 'text-anchor': 'middle',
+    });
+    axis.textContent = 'When the weights became public';
+    svg.appendChild(axis);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ev-chart-wrap';
+    wrap.appendChild(svg);
+    container.appendChild(wrap);
+
+    const tbl = el('table', 'ev-table ev-sr');
+    const head = el('tr');
+    ['Model', 'Modality', 'Weights published', 'How that date was established',
+      'Distributed via', 'Measured here'].forEach((h) => head.appendChild(el('th', null, h)));
+    const thead = el('thead'); thead.appendChild(head); tbl.appendChild(thead);
+    const tb = el('tbody');
+    rows.forEach((r) => {
+      const tr = el('tr');
+      [r.name, r.modality, r.weights_date || 'not established', r.date_basis,
+        r.channel, r.evaluated_here ? 'yes' : 'no']
+        .forEach((c) => tr.appendChild(el('td', null, c)));
+      tb.appendChild(tr);
+    });
+    tbl.appendChild(tb);
+    container.appendChild(tbl);
+  }
+
   // --- trend chart -------------------------------------------------------
   // The headline figure. Rendered from the payload so it cannot drift from the
   // cards, and mirrored into a visually hidden table so the numbers are
@@ -516,6 +654,9 @@
 
   function renderTrend(container, trend, opts = {}) {
     container.innerHTML = '';
+    // Unique per chart: this function renders twice on /evals, and duplicate
+    // ids made aria-labelledby point both charts at the first one's title.
+    const uid = container.id || 'evTrend';
     const byDate = opts.xMode === 'date';
     let pts = (trend.points || []).filter((p) => p.params && p.best != null)
       // Untrained control models share the architecture but not the training, so
@@ -578,13 +719,16 @@
 
     const svg = svgEl('svg', {
       viewBox: `0 0 ${W} ${H}`, class: 'ev-chart',
-      role: 'img', 'aria-labelledby': 'evTrendTitle evTrendDesc',
+      role: 'img', 'aria-labelledby': `${uid}Title ${uid}Desc`,
     });
-    const title = svgEl('title', { id: 'evTrendTitle' });
+    const title = svgEl('title', { id: `${uid}Title` });
     title.textContent = opts.title || 'Capability against model size';
-    const desc = svgEl('desc', { id: 'evTrendDesc' });
-    desc.textContent =
-      `${pts.length} models plotted by parameter count against ${trend.metric}.`;
+    const desc = svgEl('desc', { id: `${uid}Desc` });
+    // Said what the x-axis was on the size chart and repeated it verbatim on
+    // the date chart, so anyone reading this instead of seeing it was told the
+    // wrong axis.
+    desc.textContent = `${pts.length} models plotted by `
+      + `${byDate ? 'release date' : 'parameter count'} against ${trend.metric}.`;
     svg.append(title, desc);
 
     // gridlines and y ticks
@@ -1413,6 +1557,7 @@
       trend: document.getElementById('evTrend'),
       gapPanel: document.getElementById('evGapPanel'),
       viral: document.getElementById('evViral'),
+      surface: document.getElementById('evSurface'),
       trendTime: document.getElementById('evTrendTime'),
       results: document.getElementById('evResults'),
       coveragePlain: document.getElementById('evCoveragePlain'),
@@ -1466,6 +1611,11 @@
       const vs = data.viral_scaling;
       if (vs) renderViralScaling(targets.viral, vs);
       else setEmpty(targets.viral, 'No viral panels in the payload yet.');
+    }
+    if (targets.surface) {
+      const rs = data.release_surface;
+      if (rs) renderReleaseSurface(targets.surface, rs);
+      else setEmpty(targets.surface, 'No release surface in the payload yet.');
     }
     if (targets.results) renderResults(targets.results, data);
     if (targets.coveragePlain) renderCoveragePlain(targets.coveragePlain, data);

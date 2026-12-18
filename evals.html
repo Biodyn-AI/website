@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="evals.css?v=17">
+  <link rel="stylesheet" href="evals.css?v=18">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body class="ev-page">
@@ -197,14 +197,17 @@
         <h2 class="ev-h2">Newer is not automatically better</h2>
         <p class="ev-sub">
           Held at comparable size, the strongest result on this task belongs to a model
-          from the end of 2020. On this measure the field has been broadly flat for four
-          years while the models themselves changed a great deal.
+          from the end of 2020, and the three later models at that size land within half
+          a point of it. The models themselves changed a great deal over those two years
+          and this measure did not.
         </p>
         <div id="evTrendTime"></div>
         <p class="ev-caption">
-          Five research groups' models, all measured the same way, with size held
+          Three research groups' models, all measured the same way, with size held
           between 300 and 700 million parameters so the axis is vintage rather than
-          scale. The dashed lines are the same two no-model references as above.
+          scale. The dashed lines are the same two no-model references as above. The
+          dates are when each model's weights were published, which for two of these
+          five is several months before the paper.
         </p>
 
         <details class="ev-more">
@@ -216,7 +219,13 @@
               <a href="evals-standard.html">Standard</a> says to report how likely a
               ranking is to flip rather than publish a bare order, and we have not computed
               that here yet, so by our own rule the claim is underpowered. Read it as
-              "nothing here has clearly moved" rather than "2020 beat 2023".
+              "nothing here has clearly moved" rather than "2020 beat 2022".
+            </p>
+            <p>
+              It also covers two years and not four. The newest model on this chart was
+              released in August 2022, because nothing released since has been measured
+              on this task. Whatever the field did after 2022, this chart does not
+              know.
             </p>
                       </div>
         </details>
@@ -306,6 +315,53 @@
               These are published laboratory measurements of mutations other people have
               already made. Nothing here designs a sequence or proposes one, and the
               numbers are model-level aggregates rather than per-mutation predictions.
+            </p>
+          </div>
+        </details>
+
+        <h3 class="ev-h3">What has been released, and what anyone has checked</h3>
+        <p class="ev-sub">
+          Eighty-eight protein, genome and single-cell models have had their weights
+          published since 2019. Each dot is one of them. The filled dots are the ones
+          with a result on this page.
+        </p>
+        <div id="evSurface"></div>
+        <p class="ev-caption">
+          Eleven of eighty-eight. One genome model out of twenty-seven, one single-cell
+          model out of twenty-five. Permission is not what is stopping anyone:
+          eighty-six of the eighty-eight are open weights that anyone can download
+          today, and only two are gated.
+        </p>
+        <details class="ev-more">
+          <summary>How this list was built, and what it gets wrong</summary>
+          <div class="ev-more-body">
+            <p>
+              A date here is when the weights became downloadable, not when the paper
+              appeared, and the two are often months apart in both directions. Ankh
+              published weights five months before its paper; xTrimoPGLM published its
+              paper twelve months before its weights. Sixty-two of the dates were
+              re-fetched from the distributing repository and matched. The rest are
+              hosted somewhere with no usable timestamp and were dated by hand from the
+              commit that first published a download link, which can lag the real
+              upload.
+            </p>
+            <p>
+              Twenty-one of these models were not distributed through a model hub at
+              all. They went out through Google Drive, Dropbox, SharePoint, WeChat Work,
+              Tsinghua Cloud, ScienceDB, Mendeley, Figshare, S3 buckets and lab GitHub
+              repositories. Several of those hosts issue links that expire. One of them,
+              Nicheformer's, already returns a 404, and the weights are only still
+              reachable because someone later put a copy on a hub. A model that cannot
+              be fetched reliably cannot be evaluated independently, and that is a
+              quieter barrier than licensing.
+            </p>
+            <p>
+              The list is not complete and is thinnest for the most recent year, so the
+              count of unmeasured models is a floor rather than a total. That direction
+              matters: anything missing here is a model nobody has checked, so the gap
+              this chart shows is smaller than the real one. Two models, Enformer and
+              Borzoi, are listed with no date at all because none could be established
+              from their distribution.
             </p>
           </div>
         </details>
@@ -610,6 +666,6 @@
   </footer>
 
   <script src="script.js"></script>
-  <script src="evals.js?v=17"></script>
+  <script src="evals.js?v=18"></script>
 </body>
 </html>
